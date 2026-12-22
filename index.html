@@ -1,0 +1,2957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f2744" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Cutting Master Pro" />
+  <title>Cutting Master Pro v4.0</title>
+  <style>
+    :root {
+      --navy: #0f2744;
+      --navy-light: #1a3b63;
+      --amber: #e5941a;
+      --amber-dark: #c97c0c;
+      --amber-soft: #fef3c7;
+      --bg: #f1f4f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+      --radius: 14px;
+      --pill: 999px;
+      --shadow: 0 2px 10px rgba(15, 39, 68, 0.07);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #dce3ec;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 28px rgba(15, 39, 68, 0.14);
+    }
+
+    /* Crisp Non-Truncating Top Bar (Optimized for 360px+ phones) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--amber);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+
+    .v-badge {
+      background: rgba(229, 148, 26, 0.25);
+      color: #fde68a;
+      border: 1px solid rgba(229, 148, 26, 0.5);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: var(--pill);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 9.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--pill);
+      padding: 5px 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #94a3b8;
+      flex-shrink: 0;
+    }
+    .sync-dot.online { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .sync-dot.syncing { background: var(--amber); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .top-icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .top-icon-btn:active, .sync-pill:active { transform: scale(0.95); }
+
+    /* Cloud Banner */
+    .cloud-banner {
+      background: var(--amber-soft);
+      border-bottom: 1px solid #fde68a;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #92400e;
+    }
+    .cloud-banner button {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--pill);
+      padding: 5px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Main Content with generous bottom padding (104px) */
+    .main-content {
+      flex: 1;
+      padding: 12px 12px 104px 12px;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 10px 4px;
+      z-index: 45;
+      box-shadow: 0 -2px 10px rgba(15, 39, 68, 0.06);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .nav-btn.active { color: var(--navy); }
+    .nav-btn.active .nav-icon-wrap { background: var(--amber); color: var(--navy); }
+    .nav-icon-wrap {
+      width: 42px;
+      height: 28px;
+      border-radius: var(--pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #111827;
+      border: none;
+      border-radius: var(--pill);
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(229, 148, 26, 0.35);
+    }
+    .btn-amber:active { transform: scale(0.97); }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--pill);
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--pill);
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--pill);
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: var(--pill);
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--pill);
+      padding: 0 12px;
+      box-shadow: var(--shadow);
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      padding: 9px 6px;
+      font-size: 13px;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    /* Chips */
+    .chip-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+
+    .chip {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--pill);
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .chip.add-chip { background: var(--amber-soft); border-color: var(--amber); color: #92400e; }
+    .chip-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.15);
+      color: var(--danger);
+      font-size: 11px;
+    }
+
+    /* Design Grid */
+    .design-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .design-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      content-visibility: auto;
+      contain-intrinsic-size: 230px;
+    }
+    .design-thumb { position: relative; aspect-ratio: 1 / 1; background: #f8fafc; overflow: hidden; }
+    .design-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge-no {
+      position: absolute; top: 7px; left: 7px;
+      background: var(--amber); color: #111827;
+      font-weight: 800; font-size: 11px; padding: 3px 8px;
+      border-radius: var(--pill); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    .badge-fav {
+      position: absolute; top: 7px; right: 7px;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92); border: none;
+      color: #94a3b8; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .badge-fav.on { color: var(--amber); }
+    .badge-photos {
+      position: absolute; bottom: 7px; left: 7px;
+      background: rgba(15, 39, 68, 0.82); color: #ffffff;
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: var(--pill);
+    }
+    .design-body { padding: 9px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .design-name { font-weight: 800; font-size: 13px; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .design-rack { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .design-meta { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 2px; }
+    .cat-tag { background: #f1f5f9; color: var(--muted); font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+
+    .card-mini-btns { display: flex; gap: 4px; }
+    .mini-icon-btn {
+      width: 27px; height: 27px; border-radius: 7px;
+      border: 1px solid var(--border); background: #ffffff; color: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 12px;
+    }
+    .mini-icon-btn.del { color: var(--danger); border-color: #fecaca; background: var(--danger-bg); }
+
+    /* Photo Grid */
+    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+    .photo-tile {
+      position: relative; aspect-ratio: 1 / 1; border-radius: 13px;
+      border: 1px solid var(--border); background: #ffffff; overflow: hidden;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-tile-label {
+      position: absolute; top: 6px; left: 6px; max-width: 78%;
+      background: rgba(15, 39, 68, 0.82); color: #ffffff;
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: var(--pill);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .photo-tile-actions { position: absolute; bottom: 6px; right: 6px; display: flex; gap: 4px; }
+    .photo-tile-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.92); color: var(--navy); font-size: 12px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+    .photo-tile-btn.del { color: var(--danger); }
+    .photo-add-tile {
+      aspect-ratio: 1 / 1; border-radius: 13px; border: 2px dashed var(--amber);
+      background: var(--amber-soft); color: var(--navy);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; font-weight: 800; font-size: 12px; cursor: pointer; text-align: center; padding: 8px;
+    }
+
+    /* Info Pills & Size Breakdown Bars */
+    .info-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .info-pill {
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--pill);
+      padding: 4px 9px; font-size: 11px; font-weight: 700; color: var(--navy);
+    }
+
+    .size-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px;
+      margin: 7px 0;
+    }
+    .sz-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .sz-pill span { color: var(--amber-dark); margin-left: 3px; }
+
+    .color-chips-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+    .color-chip {
+      background: var(--info-bg);
+      color: var(--info);
+      border-radius: var(--pill);
+      padding: 2px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table.size-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
+    table.size-table th {
+      background: #f1f5f9; color: var(--navy); font-weight: 800;
+      padding: 7px 5px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    table.size-table td { padding: 5px 4px; border-bottom: 1px solid #f1f5f9; }
+    table.size-table tfoot td { background: #fef3c7; font-weight: 900; color: var(--navy); }
+
+    .cell-input {
+      width: 46px; text-align: center; border: 1px solid transparent; border-radius: 6px;
+      padding: 4px 2px; font-size: 12px; font-weight: 700; color: var(--text);
+      background: #f8fafc; font-family: inherit;
+    }
+    .cell-input:focus { outline: none; border-color: var(--navy); background: #ffffff; }
+
+    /* Segmented Controls */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #e2e8f0;
+      border-radius: var(--pill);
+      padding: 3px;
+      margin-bottom: 12px;
+      gap: 2px;
+    }
+    .seg-tabs.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 7px 3px;
+      border-radius: var(--pill);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg-btn.active { background: var(--navy); color: #ffffff; }
+
+    /* Ratio & Size Qty Grids */
+    .ratio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ratio-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 4px; text-align: center;
+    }
+    .ratio-box-lbl { font-weight: 800; font-size: 11.5px; color: var(--navy); margin-bottom: 4px; }
+    .ratio-ctrl { display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .ratio-btn {
+      width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border);
+      background: #ffffff; font-weight: 800; font-size: 13px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; padding: 0;
+    }
+
+    .size-qty-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .size-qty-cell {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 3px;
+      text-align: center;
+    }
+    .size-qty-cell label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .size-qty-cell input {
+      width: 100%;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 2px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+    .size-qty-cell input:focus { border-color: var(--amber); }
+
+    .calc-summary {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .calc-big { font-size: 25px; font-weight: 900; color: var(--amber); margin: 2px 0 10px 0; }
+    .calc-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+
+    /* Forms */
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .form-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #f1f5f9;
+      padding: 6px 9px;
+      border-radius: 8px;
+      margin: 12px 0 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .field-group { margin-bottom: 9px; }
+    .field-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--navy); }
+    .field-textarea { min-height: 66px; resize: vertical; }
+
+    /* Stats & Status Badges */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 6px; text-align: center; box-shadow: var(--shadow);
+    }
+    .stat-num { font-size: 17px; font-weight: 900; color: var(--navy); margin-top: 2px; }
+    .stat-lbl { font-size: 10px; font-weight: 700; color: var(--muted); }
+
+    .status-badge {
+      padding: 4px 9px; border-radius: var(--pill); font-size: 10.5px;
+      font-weight: 800; border: none; cursor: pointer; white-space: nowrap;
+    }
+    .st-ready { background: #e0e7ff; color: #1e3a8a; }
+    .st-cutting { background: #fef3c7; color: #92400e; }
+    .st-bundling { background: #ede9fe; color: #5b21b6; }
+    .st-stitching { background: #dbeafe; color: #1d4ed8; }
+    .st-done { background: var(--success-bg); color: var(--success); }
+
+    /* Modals with Generous Bottom Padding (NEVER hidden behind mobile overlays) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 39, 68, 0.58);
+      z-index: 80; display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%; max-width: 480px; max-height: 92vh;
+      background: #ffffff; border-radius: 20px 20px 0 0;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-header {
+      padding: 12px 14px; background: var(--navy); color: #ffffff;
+      display: flex; align-items: center; justify-content: space-between;
+      font-weight: 800; font-size: 14px;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.16); color: #ffffff; border: none;
+      width: 28px; height: 28px; border-radius: 50%; font-weight: 800; cursor: pointer;
+    }
+    .modal-body {
+      padding: 14px 14px 28px 14px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-footer {
+      padding: 12px 14px 28px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    /* Dialog */
+    .dialog-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 39, 68, 0.62);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .dialog-backdrop.open { display: flex; }
+    .dialog-box {
+      width: 100%; max-width: 340px; background: #ffffff; border-radius: 16px;
+      padding: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94);
+      z-index: 95; display: none; flex-direction: column; color: #ffffff;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-top {
+      padding: 12px 14px; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; background: rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-stage {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative; padding: 10px;
+    }
+    .lightbox-stage img { max-width: 100%; max-height: 100%; transition: transform 0.18s; border-radius: 8px; }
+    .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.22); color: #ffffff; border: none;
+      width: 38px; height: 38px; border-radius: 50%; font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+    .lb-nav.prev { left: 10px; }
+    .lb-nav.next { right: 10px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #ffffff; padding: 9px 16px;
+      border-radius: var(--pill); font-size: 12.5px; font-weight: 700;
+      z-index: 120; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      display: none; max-width: 90%; text-align: center;
+    }
+    .toast.show { display: block; }
+
+    @media print {
+      .topbar, .bottom-nav, .cloud-banner, .no-print, .modal-footer { display: none !important; }
+      .app-shell { max-width: 100%; box-shadow: none; background: #ffffff; }
+      .main-content { padding: 0; }
+      .modal-backdrop.open { position: static; background: #ffffff; }
+      .modal-sheet { max-height: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-row">
+            <span class="brand-title">Cutting Master</span>
+            <span class="v-badge">v4.0</span>
+          </div>
+          <span class="brand-sub" id="brandSubText">Offline Ready</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="sync-pill" onclick="openAccountModal()" title="Mobile Cloud Login">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncPillText">Login</span>
+        </button>
+        <button class="top-icon-btn" onclick="openUpdateModal()" title="Update Center">⚡</button>
+        <button class="top-icon-btn" id="langBtn" onclick="toggleLang()">বাং</button>
+        <button class="btn-amber" style="padding:5px 8px;font-size:10.5px;" onclick="openDesignForm()">+ New</button>
+      </div>
+    </header>
+
+    <!-- CLOUD LOGIN BANNER -->
+    <div class="cloud-banner" id="cloudBanner">
+      <span>📱 মোবাইল নম্বর দিয়ে লগইন করলে যেকোনো ফোনে সব ডিজাইন ও লট পাবেন।</span>
+      <button onclick="openAccountModal()">Login</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent"></main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="designs" onclick="switchTab('designs')">
+        <span class="nav-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+        </span>
+        <span id="navDesigns">Designs</span>
+      </button>
+      <button class="nav-btn" data-tab="sizes" onclick="switchTab('sizes')">
+        <span class="nav-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+        </span>
+        <span id="navSizes">Sizes</span>
+      </button>
+      <button class="nav-btn" data-tab="calculator" onclick="switchTab('calculator')">
+        <span class="nav-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+        </span>
+        <span id="navCalc">Calculator</span>
+      </button>
+      <button class="nav-btn" data-tab="lots" onclick="switchTab('lots')">
+        <span class="nav-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        </span>
+        <span id="navLots">Lots</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span>📱 Mobile Number Cloud Sync</span>
+        <button class="modal-close" onclick="closeModal('accountModal')">✕</button>
+      </div>
+      <div class="modal-body" id="accountModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="designModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span id="designModalTitle">New Design</span>
+        <button class="modal-close" onclick="closeModal('designModal')">✕</button>
+      </div>
+      <div class="modal-body" id="designModalBody"></div>
+      <div class="modal-footer" id="designModalFooter"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="lotModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span id="lotModalTitle">New Cutting Lot</span>
+        <button class="modal-close" onclick="closeModal('lotModal')">✕</button>
+      </div>
+      <div class="modal-body" id="lotModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('lotModal')">Cancel</button>
+        <button class="btn-amber" onclick="saveLotForm()">💾 Save Lot</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="slipModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span id="slipModalTitle">Cutting Program Slip</span>
+        <button class="modal-close" onclick="closeModal('slipModal')">✕</button>
+      </div>
+      <div class="modal-body" id="slipModalBody"></div>
+      <div class="modal-footer" id="slipModalFooter"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="updateModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span>⚡ Update Center (Paste-to-Update)</span>
+        <button class="modal-close" onclick="closeModal('updateModal')">✕</button>
+      </div>
+      <div class="modal-body" id="updateModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn-danger-soft" onclick="disableAllPluginsSafeMode()">🛡️ Safe Mode</button>
+        <button class="btn-secondary" onclick="closeModal('updateModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM DIALOG -->
+  <div class="dialog-backdrop" id="customDialog">
+    <div class="dialog-box">
+      <div id="dialogTitle" style="font-weight:800;font-size:15px;color:var(--navy);margin-bottom:6px;">Confirm</div>
+      <div id="dialogMsg" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></div>
+      <input id="dialogInput" class="field-input" style="display:none;margin-bottom:12px;" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn-secondary" id="dialogCancelBtn">Cancel</button>
+        <button class="btn-amber" id="dialogOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-top">
+      <span id="lbTitle" style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Photo</span>
+      <div style="display:flex;gap:5px;">
+        <button class="top-icon-btn" onclick="lbZoom(0.35)">+</button>
+        <button class="top-icon-btn" onclick="lbZoom(-0.35)">−</button>
+        <button class="top-icon-btn" onclick="lbReset()">1:1</button>
+        <button class="btn-danger" style="padding:4px 9px;font-size:11px;" onclick="lbDeleteCurrent()">🗑️</button>
+        <button class="top-icon-btn" onclick="closeLightbox()">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <button class="lb-nav prev" onclick="lbStep(-1)">‹</button>
+      <img id="lbImg" src="" alt="Preview" />
+      <button class="lb-nav next" onclick="lbStep(1)">›</button>
+    </div>
+  </div>
+
+  <!-- HIDDEN FILE INPUTS -->
+  <input type="file" id="detailReplaceInput" accept="image/*" style="display:none;" onchange="handleDetailPhotoReplace(event)" />
+  <input type="file" id="detailAddInput" accept="image/*" style="display:none;" onchange="handleDetailAddPhoto(event)" />
+  <input type="file" id="restoreJsonInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJson(event)" />
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- ======================================================================
+       MAIN APPLICATION SCRIPT (0ms Instant Paint, Zero Blocking)
+       ====================================================================== -->
+  <script>
+    'use strict';
+
+    window.onerror = function (msg) {
+      try { showToast('Notice: ' + String(msg).slice(0, 60)); } catch (_) {}
+      return true;
+    };
+
+    const DEFAULT_CATEGORIES = ['Kurti', 'Pant', 'Shirt', 'Co-ord', 'Blouse', 'Lehenga'];
+    const DEFAULT_PHOTO_LABELS = ['Front', 'Back', 'Sleeve / Detail', 'Paper Pattern'];
+    const QUICK_PHOTO_LABELS = ['Neck Detail', 'Dupatta', 'Embroidery / Work', 'Border', 'Bottom', 'Extra Pattern'];
+    const LETTER_SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', 'Free'];
+    const NUMERIC_SIZES = ['34', '36', '38', '40', '42', '44', '46', '48', '50', 'Free'];
+    const DEFAULT_FIELDS = ['Length', 'Chest', 'Waist', 'Shoulder', 'Sleeve'];
+    const LOT_STATUSES = ['Pattern Ready', 'In Cutting', 'Bundling Done', 'Sent to Stitching', 'Completed'];
+
+    const I18N = {
+      en: {
+        designs: 'Designs', sizes: 'Sizes', calc: 'Calculator', lots: 'Lots',
+        search: 'Search Design No., Name, Rack...', newDesign: '+ New Design',
+        all: 'All', pinned: '★ Pinned', addCat: '+ Add', photos: 'Photos',
+        save: 'Save', cancel: 'Cancel', addPhoto: 'Add Photo',
+        sizeChart: 'Size Chart & Grading', cuttingNote: 'Cutting Note',
+        calcLayer: 'Layer', calcShrink: 'Shrink %', calcRoll: 'Roll/Thaan', calcAcc: 'Lining/Acc',
+        saveToLot: 'Save to Cutting Lot', newLot: '+ New Lot',
+        activeLots: 'Active Lots', todayCut: 'Today Cut', bundles: 'Total Bundles',
+        backup: 'Backup JSON', restore: 'Restore', pdf: 'Export PDF', reset: 'Reset All'
+      },
+      bn: {
+        designs: 'ডিজাইন', sizes: 'সাইজ চার্ট', calc: 'ক্যালকুলেটর', lots: 'কাটিং লট',
+        search: 'ডিজাইন নম্বর, নাম বা র‍্যাক খুঁজুন...', newDesign: '+ নতুন ডিজাইন',
+        all: 'সব', pinned: '★ পিন করা', addCat: '+ যোগ', photos: 'ফটো',
+        save: 'সেভ', cancel: 'বাতিল', addPhoto: 'নতুন ফটো',
+        sizeChart: 'সাইজ চার্ট ও গ্রেডিং', cuttingNote: 'কাটিং নোট',
+        calcLayer: 'লেয়ার', calcShrink: 'শ্রিঙ্কেজ %', calcRoll: 'রোল/থান', calcAcc: 'আস্তর/মাল',
+        saveToLot: 'লটে সেভ করুন', newLot: '+ নতুন লট',
+        activeLots: 'চলতি লট', todayCut: 'আজকের কাটিং', bundles: 'মোট বান্ডেল',
+        backup: 'ব্যাকআপ JSON', restore: 'রিস্টোর', pdf: 'PDF প্রিন্ট', reset: 'রিসেট'
+      }
+    };
+
+    const state = {
+      lang: 'en',
+      activeTab: 'designs',
+      activeCategory: 'All',
+      searchQuery: '',
+      lotSearch: '',
+      lotStatusFilter: 'All',
+      selectedDesignId: null,
+      unit: 'IN',
+      account: { phone: '', pin: '', shopName: '', loggedIn: false, syncStatus: 'offline' },
+      categories: [...DEFAULT_CATEGORIES],
+      designs: [],
+      photosMap: {},
+      thumbsMap: {},
+      lots: [],
+      plugins: [],
+      calcMode: 'layer',
+      calc: {
+        ratios: { XS: 0, S: 1, M: 2, L: 2, XL: 1, '2XL': 1, '3XL': 0, '4XL': 0, '5XL': 0 },
+        layers: 40,
+        markerLen: 11.2,
+        endBitCm: 4,
+        panna: '44"',
+        shrinkPct: 3,
+        ratePerM: 120,
+        liningAvg: 1.5,
+        origMeas: 44,
+        washBefore: 20,
+        washAfter: 19.2,
+        rollList: '42.5, 38, 46.2',
+        rollMarker: 11.2,
+        rollEndBitCm: 4,
+        rollRatio: 7,
+        accPcs: 280,
+        accLiningAvg: 1.5,
+        accButtons: 5,
+        accZip: 1,
+        accLaceM: 1.2
+      },
+      editingDesign: null,
+      editingLot: null,
+      detailReplaceTarget: null,
+      detailAddDesignId: null,
+      lbPhotos: [],
+      lbIdx: 0,
+      lbScale: 1,
+      lbDesignId: null
+    };
+
+    function t(k) { return (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k; }
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function showDialog({ title = 'Confirm', message = '', isPrompt = false, placeholder = '', defaultVal = '', okText = 'OK', isDanger = false }) {
+      return new Promise((resolve) => {
+        const bg = document.getElementById('customDialog');
+        const inp = document.getElementById('dialogInput');
+        const okBtn = document.getElementById('dialogOkBtn');
+        const cancelBtn = document.getElementById('dialogCancelBtn');
+        document.getElementById('dialogTitle').textContent = title;
+        document.getElementById('dialogMsg').textContent = message;
+        okBtn.textContent = okText;
+        okBtn.className = isDanger ? 'btn-danger' : 'btn-amber';
+        if (isPrompt) {
+          inp.style.display = 'block';
+          inp.placeholder = placeholder;
+          inp.value = defaultVal;
+          setTimeout(() => inp.focus(), 50);
+        } else {
+          inp.style.display = 'none';
+        }
+        bg.classList.add('open');
+        function finish(val) {
+          bg.classList.remove('open');
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+          resolve(val);
+        }
+        cancelBtn.onclick = () => finish(isPrompt ? null : false);
+        okBtn.onclick = () => finish(isPrompt ? inp.value.trim() : true);
+      });
+    }
+
+    function copyText(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied! Paste in WhatsApp ✓');
+      } catch (_) {
+        showToast('Copy failed');
+      }
+    }
+
+    /* ======================================================================
+       INDEXEDDB ASYNC LOCAL STORAGE (No localStorage, Zero Blocking)
+       ====================================================================== */
+    const LocalDB = {
+      db: null,
+      async init() {
+        if (!window.indexedDB) return;
+        return new Promise((resolve) => {
+          try {
+            const req = indexedDB.open('CuttingMasterProV4', 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+            };
+            req.onsuccess = (e) => { this.db = e.target.result; resolve(); };
+            req.onerror = () => resolve();
+          } catch (_) { resolve(); }
+        });
+      },
+      async get(key) {
+        if (!this.db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = this.db.transaction('kv', 'readonly');
+            const req = tx.objectStore('kv').get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (_) { resolve(null); }
+        });
+      },
+      async set(key, val) {
+        if (!this.db) return;
+        return new Promise((resolve) => {
+          try {
+            const tx = this.db.transaction('kv', 'readwrite');
+            tx.objectStore('kv').put(val, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) { resolve(); }
+        });
+      }
+    };
+
+    async function persistLocalState() {
+      try {
+        await LocalDB.set('account', state.account);
+        await LocalDB.set('categories', state.categories);
+        await LocalDB.set('designs', state.designs);
+        await LocalDB.set('photosMap', state.photosMap);
+        await LocalDB.set('thumbsMap', state.thumbsMap);
+        await LocalDB.set('lots', state.lots);
+        await LocalDB.set('plugins', state.plugins);
+      } catch (_) {}
+    }
+
+    /* ======================================================================
+       INLINE SVG ILLUSTRATIONS & SAMPLE DATA (0ms Offline)
+       ====================================================================== */
+    function makeGarmentSvg(type, color, label) {
+      let shape = '<path d="M85 45 L115 45 L145 70 L132 95 L118 85 L128 165 L72 165 L82 85 L68 95 L55 70 Z" fill="' + color + '" stroke="#0f2744" stroke-width="3"/>';
+      if (type === 'pant') {
+        shape = '<path d="M72 45 L128 45 L138 168 L106 168 L100 95 L94 168 L62 168 Z" fill="' + color + '" stroke="#0f2744" stroke-width="3"/>';
+      } else if (type === 'shirt') {
+        shape = '<path d="M82 45 L118 45 L150 68 L138 96 L122 86 L122 162 L78 162 L78 86 L62 96 L50 68 Z" fill="' + color + '" stroke="#0f2744" stroke-width="3"/><line x1="100" y1="52" x2="100" y2="162" stroke="#0f2744" stroke-width="2" stroke-dasharray="4 4"/>';
+      } else if (type === 'pattern') {
+        shape = '<rect x="55" y="42" width="40" height="120" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2.5" stroke-dasharray="5 3"/><rect x="105" y="42" width="40" height="120" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2.5" stroke-dasharray="5 3"/><line x1="65" y1="80" x2="85" y2="80" stroke="#b45309" stroke-width="2"/>';
+      }
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f8fafc"/>' + shape +
+        '<text x="100" y="188" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#475569">' + label + '</text></svg>';
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function seedSampleData() {
+      const p1 = 'ph_s1', p2 = 'ph_s2', p3 = 'ph_s3', p4 = 'ph_s4';
+      const p5 = 'ph_s5', p6 = 'ph_s6', p7 = 'ph_s7', p8 = 'ph_s8', p9 = 'ph_s9';
+      state.photosMap[p1] = makeGarmentSvg('kurti', '#0e7490', 'FRONT VIEW');
+      state.photosMap[p2] = makeGarmentSvg('kurti', '#155e75', 'BACK VIEW');
+      state.photosMap[p3] = makeGarmentSvg('kurti', '#0891b2', 'SLEEVE DETAIL');
+      state.photosMap[p4] = makeGarmentSvg('pattern', '#d97706', 'PAPER PATTERN');
+      state.photosMap[p5] = makeGarmentSvg('pant', '#d6c7b2', 'FRONT VIEW');
+      state.photosMap[p6] = makeGarmentSvg('pant', '#c4b39a', 'BACK VIEW');
+      state.photosMap[p7] = makeGarmentSvg('shirt', '#e2e8f0', 'FRONT VIEW');
+      state.photosMap[p8] = makeGarmentSvg('pattern', '#d97706', 'SHIRT PATTERN');
+      state.photosMap[p9] = makeGarmentSvg('kurti', '#9f1239', 'STRAIGHT KURTI');
+
+      state.designs = [
+        {
+          id: 'des_1042', designNo: 'D-1042', name: 'Anarkali Kurti', category: 'Kurti',
+          fabric: 'Rayon 14kg', panna: '44"', avg: '2.35', rack: 'Rack B • Hook 14',
+          favorite: true, updatedAt: Date.now(),
+          photos: [
+            { id: p1, label: 'Front', isCover: true },
+            { id: p2, label: 'Back', isCover: false },
+            { id: p3, label: 'Sleeve Detail', isCover: false },
+            { id: p4, label: 'Paper Pattern', isCover: false }
+          ],
+          sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
+          fields: [...DEFAULT_FIELDS],
+          measurements: {
+            S: { Length: '44', Chest: '36', Waist: '32', Shoulder: '14', Sleeve: '17' },
+            M: { Length: '45', Chest: '38', Waist: '34', Shoulder: '14.5', Sleeve: '17.5' },
+            L: { Length: '46', Chest: '40', Waist: '36', Shoulder: '15', Sleeve: '18' },
+            XL: { Length: '46', Chest: '42', Waist: '38', Shoulder: '15.5', Sleeve: '18.5' },
+            '2XL': { Length: '47', Chest: '44', Waist: '40', Shoulder: '16', Sleeve: '19' },
+            '3XL': { Length: '47.5', Chest: '46', Waist: '42', Shoulder: '16.5', Sleeve: '19.5' }
+          },
+          note: 'Add 0.5 inch margin on side seam. 3% length shrinkage.'
+        },
+        {
+          id: 'des_1085', designNo: 'D-1085', name: 'Palazzo Pant', category: 'Pant',
+          fabric: 'Cotton Slub', panna: '44"', avg: '1.85', rack: 'Rack A • Hook 05',
+          favorite: false, updatedAt: Date.now() - 1000,
+          photos: [
+            { id: p5, label: 'Front', isCover: true },
+            { id: p6, label: 'Back', isCover: false },
+            { id: p4, label: 'Paper Pattern', isCover: false }
+          ],
+          sizes: ['S', 'M', 'L', 'XL', '2XL'],
+          fields: ['Length', 'Waist', 'Hip', 'Thigh', 'Bottom'],
+          measurements: {
+            S: { Length: '38', Waist: '28', Hip: '38', Thigh: '24', Bottom: '22' },
+            M: { Length: '38.5', Waist: '30', Hip: '40', Thigh: '25', Bottom: '23' },
+            L: { Length: '39', Waist: '32', Hip: '42', Thigh: '26', Bottom: '24' },
+            XL: { Length: '39.5', Waist: '34', Hip: '44', Thigh: '27', Bottom: '25' },
+            '2XL': { Length: '40', Waist: '36', Hip: '46', Thigh: '28', Bottom: '26' }
+          },
+          note: '1.5 inch elastic waistband casing.'
+        },
+        {
+          id: 'des_2011', designNo: 'D-2011', name: 'Formal Shirt', category: 'Shirt',
+          fabric: 'Cotton Twill', panna: '58"', avg: '1.50', rack: 'Rack C • Hook 02',
+          favorite: false, updatedAt: Date.now() - 2000,
+          photos: [
+            { id: p7, label: 'Front', isCover: true },
+            { id: p8, label: 'Paper Pattern', isCover: false }
+          ],
+          sizes: ['S', 'M', 'L', 'XL', '2XL'],
+          fields: [...DEFAULT_FIELDS],
+          measurements: {
+            S: { Length: '28', Chest: '38', Waist: '36', Shoulder: '17', Sleeve: '23.5' },
+            M: { Length: '29', Chest: '40', Waist: '38', Shoulder: '17.5', Sleeve: '24' },
+            L: { Length: '30', Chest: '42', Waist: '40', Shoulder: '18', Sleeve: '24.5' },
+            XL: { Length: '31', Chest: '44', Waist: '42', Shoulder: '18.5', Sleeve: '25' },
+            '2XL': { Length: '32', Chest: '46', Waist: '44', Shoulder: '19', Sleeve: '25.5' }
+          },
+          note: 'Standard collar interlining + 2.5 inch cuff.'
+        },
+        {
+          id: 'des_1098', designNo: 'D-1098', name: 'Straight Kurti', category: 'Kurti',
+          fabric: 'Pure Cotton 60x60', panna: '44"', avg: '2.10', rack: 'Rack B • Hook 19',
+          favorite: false, updatedAt: Date.now() - 3000,
+          photos: [
+            { id: p9, label: 'Front', isCover: true },
+            { id: p2, label: 'Back', isCover: false },
+            { id: p3, label: 'Sleeve Detail', isCover: false },
+            { id: p4, label: 'Paper Pattern', isCover: false }
+          ],
+          sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
+          fields: [...DEFAULT_FIELDS],
+          measurements: {
+            S: { Length: '43', Chest: '36', Waist: '32', Shoulder: '14', Sleeve: '16.5' },
+            M: { Length: '44', Chest: '38', Waist: '34', Shoulder: '14.5', Sleeve: '17' },
+            L: { Length: '45', Chest: '40', Waist: '36', Shoulder: '15', Sleeve: '17.5' },
+            XL: { Length: '45.5', Chest: '42', Waist: '38', Shoulder: '15.5', Sleeve: '18' },
+            '2XL': { Length: '46', Chest: '44', Waist: '40', Shoulder: '16', Sleeve: '18.5' },
+            '3XL': { Length: '46.5', Chest: '46', Waist: '42', Shoulder: '16.5', Sleeve: '19' }
+          },
+          note: 'Side slit starts at 21 inch from shoulder.'
+        }
+      ];
+
+      const today = new Date().toISOString().slice(0, 10);
+      state.lots = [
+        {
+          id: 'lot_408', lotNo: '408', date: today,
+          designNo: 'D-1042', designName: 'Anarkali Kurti',
+          party: 'Shreeji Textiles', karigar: 'Ramesh Master Unit',
+          status: 'Completed', sizeSystem: 'letter', sizeInputMode: 'ratio',
+          layers: 40,
+          ratios: { XS: 0, S: 1, M: 2, L: 2, XL: 1, '2XL': 1, '3XL': 0, '4XL': 0, '5XL': 0, Free: 0 },
+          sizeQty: { S: 40, M: 80, L: 80, XL: 40, '2XL': 40 },
+          pcs: 280,
+          colors: [
+            { name: 'Teal', layers: 15 },
+            { name: 'Maroon', layers: 15 },
+            { name: 'Mustard', layers: 10 }
+          ],
+          fabricName: 'Rayon 14kg', panna: '44"',
+          fabricIssued: 470, fabricUsed: 461.4, liningUsed: 320,
+          pcsPerBundle: 10, ratePerPc: 18,
+          note: 'Separate sleeve panel. Match embroidery center.'
+        },
+        {
+          id: 'lot_409', lotNo: '409', date: today,
+          designNo: 'D-1085', designName: 'Palazzo Pant',
+          party: 'Royal Fashions', karigar: 'Imran Stitching',
+          status: 'In Cutting', sizeSystem: 'letter', sizeInputMode: 'direct',
+          layers: 25,
+          ratios: { S: 1, M: 2, L: 2, XL: 2, '2XL': 1, '3XL': 1, '4XL': 1 },
+          sizeQty: { S: 25, M: 50, L: 50, XL: 50, '2XL': 25, '3XL': 25, '4XL': 25 },
+          pcs: 250,
+          colors: [
+            { name: 'Beige', layers: 15 },
+            { name: 'Black', layers: 10 }
+          ],
+          fabricName: 'Cotton Slub', panna: '44"',
+          fabricIssued: 480, fabricUsed: 462.5, liningUsed: 0,
+          pcsPerBundle: 10, ratePerPc: 14,
+          note: '1.5 inch elastic waistband.'
+        }
+      ];
+    }
+
+    /* ======================================================================
+       DUAL IMAGE COMPRESSION (800px full + 220px thumbnail)
+       ====================================================================== */
+    function compressPhotoFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) return reject(new Error('Please select an image'));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image'));
+          img.onload = () => {
+            function makeResized(maxDim, quality) {
+              let w = img.width, h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w; canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              return canvas.toDataURL('image/jpeg', quality);
+            }
+            const dataUrl = makeResized(800, 0.72);
+            const thumbUrl = makeResized(220, 0.60);
+            const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+            resolve({ dataUrl, thumbUrl, kb });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ======================================================================
+       HEADER & NAVIGATION
+       ====================================================================== */
+    function updateHeaderUI() {
+      const dot = document.getElementById('syncDot');
+      const pill = document.getElementById('syncPillText');
+      const sub = document.getElementById('brandSubText');
+      const banner = document.getElementById('cloudBanner');
+
+      if (state.account.loggedIn && state.account.phone) {
+        const ph = state.account.phone;
+        const shortPh = ph.length >= 4 ? ('••' + ph.slice(-4)) : ph;
+        pill.textContent = shortPh;
+        dot.className = 'sync-dot ' + (state.account.syncStatus === 'syncing' ? 'syncing' : state.account.syncStatus === 'online' ? 'online' : '');
+        sub.textContent = (state.account.shopName || 'Mob ' + shortPh) + ' • ' + (state.account.syncStatus === 'online' ? 'Synced' : 'Local');
+        if (banner) banner.style.display = 'none';
+      } else {
+        pill.textContent = 'Login';
+        dot.className = 'sync-dot';
+        sub.textContent = 'Offline Ready';
+        if (banner) banner.style.display = 'flex';
+      }
+
+      document.getElementById('navDesigns').textContent = t('designs');
+      document.getElementById('navSizes').textContent = t('sizes');
+      document.getElementById('navCalc').textContent = t('calc');
+      document.getElementById('navLots').textContent = t('lots');
+      document.getElementById('langBtn').textContent = state.lang === 'en' ? 'বাং' : 'EN';
+    }
+
+    function toggleLang() { state.lang = state.lang === 'en' ? 'bn' : 'en'; renderApp(); }
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      renderApp();
+    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function renderApp() {
+      updateHeaderUI();
+      if (state.activeTab === 'designs') renderDesignsTab();
+      else if (state.activeTab === 'sizes') renderSizesTab();
+      else if (state.activeTab === 'calculator') renderCalculatorTab();
+      else if (state.activeTab === 'lots') renderLotsTab();
+    }
+
+    /* ======================================================================
+       MOBILE NUMBER CLOUD ACCOUNT
+       ====================================================================== */
+    function openAccountModal() {
+      const acc = state.account;
+      document.getElementById('accountModalBody').innerHTML = `
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+          ${state.lang === 'bn'
+            ? 'আপনার ১০ সংখ্যার মোবাইল নম্বর দিয়ে লগইন করুন। অন্য যেকোনো মোবাইলে এই একই নম্বর দিলে আপনার সব ডিজাইন, ফটো ও কাটিং লট অটোমেটিক চলে আসবে।'
+            : 'Enter your 10-digit Mobile Number to sync all designs, unlimited photos, size charts & cutting lots across any phone.'}
+        </div>
+        <div class="field-group">
+          <label>Mobile Number (10 Digits) *</label>
+          <input type="tel" id="accPhone" class="field-input" maxlength="15" placeholder="e.g. 9876543210" value="${escapeHtml(acc.phone)}" />
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label>4-Digit PIN (Optional)</label>
+            <input type="password" id="accPin" class="field-input" maxlength="6" placeholder="e.g. 1234" value="${escapeHtml(acc.pin)}" />
+          </div>
+          <div class="field-group">
+            <label>Master / Shop Name</label>
+            <input type="text" id="accShop" class="field-input" placeholder="e.g. Royal Cutting" value="${escapeHtml(acc.shopName)}" />
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+          <button class="btn-amber" style="width:100%;padding:11px;" onclick="handleMobileLogin()">☁️ Login &amp; Sync Mobile Number</button>
+          ${acc.loggedIn ? `
+            <div class="form-grid-2">
+              <button class="btn-navy" onclick="triggerManualSync()">🔄 Sync Now</button>
+              <button class="btn-danger-soft" onclick="handleLogout()">🚪 Switch Number</button>
+            </div>
+          ` : `<button class="btn-secondary" style="width:100%;" onclick="closeModal('accountModal')">Continue Offline (Guest)</button>`}
+        </div>
+      `;
+      openModal('accountModal');
+    }
+
+    async function handleMobileLogin() {
+      const rawPhone = (document.getElementById('accPhone').value || '').replace(/\D/g, '');
+      const pin = (document.getElementById('accPin').value || '').trim();
+      const shopName = (document.getElementById('accShop').value || '').trim();
+      if (rawPhone.length < 8) { showToast('Enter a valid mobile number (8+ digits)'); return; }
+      state.account = { phone: rawPhone, pin, shopName, loggedIn: true, syncStatus: 'syncing' };
+      updateHeaderUI();
+      closeModal('accountModal');
+      showToast('Connecting cloud for ' + rawPhone + '...');
+      await persistLocalState();
+      if (window.CloudSync && window.CloudSync.loginAndPull) {
+        await window.CloudSync.loginAndPull(rawPhone, pin, shopName);
+      } else {
+        state.account.syncStatus = 'offline';
+        updateHeaderUI();
+        showToast('Saved locally (Cloud will sync when online)');
+      }
+    }
+
+    async function triggerManualSync() {
+      if (!state.account.loggedIn) return;
+      closeModal('accountModal');
+      if (window.CloudSync && window.CloudSync.syncAllToCloud) await window.CloudSync.syncAllToCloud();
+      else showToast('Offline mode: data saved on device');
+    }
+
+    async function handleLogout() {
+      const ok = await showDialog({ title: 'Switch Number', message: 'Switch to another mobile number?', okText: 'Switch' });
+      if (!ok) return;
+      state.account = { phone: '', pin: '', shopName: '', loggedIn: false, syncStatus: 'offline' };
+      await persistLocalState();
+      closeModal('accountModal');
+      renderApp();
+      showToast('Switched to Guest Mode');
+    }
+
+    /* ======================================================================
+       TAB 1: DESIGNS CATALOG
+       ====================================================================== */
+    function renderDesignsTab() {
+      const q = (state.searchQuery || '').toLowerCase().trim();
+      const filtered = state.designs.filter((d) => {
+        const matchCat = state.activeCategory === 'All'
+          || (state.activeCategory === '__PINNED__' && d.favorite)
+          || d.category === state.activeCategory;
+        const matchQ = !q
+          || (d.designNo || '').toLowerCase().includes(q)
+          || (d.name || '').toLowerCase().includes(q)
+          || (d.fabric || '').toLowerCase().includes(q)
+          || (d.rack || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const chipsHtml = `
+        <button class="chip ${state.activeCategory === 'All' ? 'active' : ''}" onclick="setCat('All')">${t('all')}</button>
+        <button class="chip ${state.activeCategory === '__PINNED__' ? 'active' : ''}" onclick="setCat('__PINNED__')">${t('pinned')}</button>
+        ${state.categories.map((c) => {
+          const isCustom = !DEFAULT_CATEGORIES.includes(c);
+          return `<button class="chip ${state.activeCategory === c ? 'active' : ''}" onclick="setCat('${escapeHtml(c)}')">
+            ${escapeHtml(c)}
+            ${isCustom ? `<span class="chip-del" onclick="event.stopPropagation();deleteCategory('${escapeHtml(c)}')">×</span>` : ''}
+          </button>`;
+        }).join('')}
+        <button class="chip add-chip" onclick="addCategory()">${t('addCat')}</button>
+      `;
+
+      const cardsHtml = filtered.length ? `<div class="design-grid">` + filtered.map((d) => {
+        const photos = Array.isArray(d.photos) ? d.photos : [];
+        const coverObj = photos.find((p) => p.isCover && (state.thumbsMap[p.id] || state.photosMap[p.id])) || photos.find((p) => state.thumbsMap[p.id] || state.photosMap[p.id]);
+        const coverSrc = coverObj ? (state.thumbsMap[coverObj.id] || state.photosMap[coverObj.id]) : makeGarmentSvg('kurti', '#94a3b8', d.designNo || 'DESIGN');
+        const photoCount = photos.filter((p) => state.photosMap[p.id]).length;
+        return `
+          <div class="design-card" onclick="openDesignDetail('${d.id}')">
+            <div class="design-thumb">
+              <img src="${coverSrc}" alt="${escapeHtml(d.name)}" loading="lazy" decoding="async" />
+              <span class="badge-no">${escapeHtml(d.designNo)}</span>
+              <button class="badge-fav ${d.favorite ? 'on' : ''}" onclick="event.stopPropagation();toggleFav('${d.id}')">★</button>
+              <span class="badge-photos">📷 ${photoCount} ${t('photos')}</span>
+            </div>
+            <div class="design-body">
+              <div class="design-name">${escapeHtml(d.name)}</div>
+              ${d.rack ? `<div class="design-rack">📍 ${escapeHtml(d.rack)}</div>` : ''}
+              <div class="design-meta">
+                <span class="cat-tag">${escapeHtml(d.category)}</span>
+                <div class="card-mini-btns">
+                  <button class="mini-icon-btn" onclick="event.stopPropagation();openDesignForm('${d.id}')" title="Edit">✏️</button>
+                  <button class="mini-icon-btn del" onclick="event.stopPropagation();deleteDesign('${d.id}')" title="Delete">🗑️</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('') + `</div>` : `
+        <div class="card" style="text-align:center;padding:28px 14px;color:var(--muted);">
+          <div style="font-size:28px;margin-bottom:6px;">✂️</div>
+          <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">No designs found</div>
+          <button class="btn-amber" onclick="openDesignForm()">${t('newDesign')}</button>
+        </div>
+      `;
+
+      document.getElementById('mainContent').innerHTML = `
+        <div class="search-row">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="designSearchInput" placeholder="${t('search')}" value="${escapeHtml(state.searchQuery)}" oninput="handleDebouncedSearch(this.value)" />
+          </div>
+          <button class="btn-amber" onclick="openDesignForm()">${t('newDesign')}</button>
+        </div>
+        <div class="chip-strip">${chipsHtml}</div>
+        ${cardsHtml}
+      `;
+    }
+
+    function handleDebouncedSearch(val) {
+      state.searchQuery = val;
+      clearTimeout(window._searchTimer);
+      window._searchTimer = setTimeout(() => {
+        renderDesignsTab();
+        const inp = document.getElementById('designSearchInput');
+        if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); }
+      }, 100);
+    }
+
+    function setCat(c) { state.activeCategory = c; renderDesignsTab(); }
+    async function addCategory() {
+      const name = await showDialog({ title: 'Add Category', message: 'e.g. Gown, Sherwani, Tunic', isPrompt: true, placeholder: 'Category name', okText: 'Add' });
+      if (!name || state.categories.includes(name)) return;
+      state.categories.push(name);
+      await saveAllAndSync();
+      renderDesignsTab();
+      showToast('Category added: ' + name);
+    }
+    async function deleteCategory(name) {
+      const ok = await showDialog({ title: 'Delete Category', message: 'Remove "' + name + '"?', okText: 'Delete', isDanger: true });
+      if (!ok) return;
+      state.categories = state.categories.filter((c) => c !== name);
+      if (state.activeCategory === name) state.activeCategory = 'All';
+      await saveAllAndSync();
+      renderDesignsTab();
+    }
+    async function toggleFav(id) {
+      const d = state.designs.find((x) => x.id === id);
+      if (!d) return;
+      d.favorite = !d.favorite;
+      d.updatedAt = Date.now();
+      await saveDesignAndSync(d);
+      renderApp();
+    }
+    function openDesignDetail(id) { state.selectedDesignId = id; switchTab('sizes'); }
+    async function deleteDesign(id) {
+      const d = state.designs.find((x) => x.id === id);
+      if (!d) return;
+      const ok = await showDialog({ title: 'Delete Design', message: 'Delete "' + d.designNo + ' • ' + d.name + '"?', okText: 'Delete', isDanger: true });
+      if (!ok) return;
+      const photoIds = (d.photos || []).map((p) => p.id);
+      photoIds.forEach((pid) => { delete state.photosMap[pid]; delete state.thumbsMap[pid]; });
+      state.designs = state.designs.filter((x) => x.id !== id);
+      if (state.selectedDesignId === id) state.selectedDesignId = state.designs[0] ? state.designs[0].id : null;
+      await persistLocalState();
+      if (window.CloudSync && window.CloudSync.deleteDesignCloud) window.CloudSync.deleteDesignCloud(id, photoIds);
+      closeModal('designModal');
+      renderApp();
+      showToast('Design deleted');
+    }
+
+    /* ======================================================================
+       TAB 2: DESIGN DETAIL, UNLIMITED PHOTOS & SIZE CHART (XS–5XL)
+       ====================================================================== */
+    function renderSizesTab() {
+      const d = state.designs.find((x) => x.id === state.selectedDesignId) || state.designs[0];
+      if (!d) {
+        document.getElementById('mainContent').innerHTML = `
+          <div class="card" style="text-align:center;padding:28px;">
+            <div style="font-weight:700;margin-bottom:8px;">No Design Selected</div>
+            <button class="btn-amber" onclick="openDesignForm()">${t('newDesign')}</button>
+          </div>`;
+        return;
+      }
+      state.selectedDesignId = d.id;
+      const photos = Array.isArray(d.photos) ? d.photos : [];
+      const sizes = Array.isArray(d.sizes) && d.sizes.length ? d.sizes : ['S', 'M', 'L', 'XL', '2XL'];
+      const fields = Array.isArray(d.fields) && d.fields.length ? d.fields : [...DEFAULT_FIELDS];
+
+      const photosHtml = photos.map((p, idx) => {
+        const src = state.photosMap[p.id];
+        return `
+          <div class="photo-tile" onclick="${src ? `openLightbox('${d.id}', ${idx})` : `triggerDetailReplace('${d.id}', ${idx})`}">
+            <span class="photo-tile-label">${idx + 1}. ${escapeHtml(p.label || 'Photo')} ${p.isCover ? '★' : ''}</span>
+            ${src ? `
+              <img src="${src}" alt="${escapeHtml(p.label)}" />
+              <div class="photo-tile-actions">
+                <button class="photo-tile-btn" onclick="event.stopPropagation();triggerDetailReplace('${d.id}', ${idx})">📷</button>
+                <button class="photo-tile-btn del" onclick="event.stopPropagation();deleteSinglePhoto('${d.id}', ${idx})">🗑️</button>
+              </div>
+            ` : `<div style="color:var(--muted);font-size:11.5px;text-align:center;">📷<br/>Tap to Upload</div>`}
+          </div>`;
+      }).join('') + `
+        <div class="photo-add-tile" onclick="triggerDetailAddPhoto('${d.id}')">
+          <div style="font-size:24px;line-height:1;">+</div>
+          <div>${t('addPhoto')} #${photos.length + 1}</div>
+        </div>
+      `;
+
+      const tableRows = sizes.map((sz, rIdx) => {
+        const rowData = (d.measurements && d.measurements[sz]) || {};
+        return `<tr>
+          <td style="font-weight:800;color:var(--navy);">${escapeHtml(sz)}</td>
+          ${fields.map((f) => {
+            let val = rowData[f] || '';
+            if (state.unit === 'CM' && val && !isNaN(parseFloat(val))) val = (parseFloat(val) * 2.54).toFixed(1);
+            return `<td><input class="cell-input" value="${escapeHtml(val)}" onchange="updateMeasCell('${d.id}','${escapeHtml(sz)}','${escapeHtml(f)}',this.value)" /></td>`;
+          }).join('')}
+          <td><button class="mini-icon-btn del" style="width:22px;height:22px;font-size:10px;" onclick="deleteSizeRow('${d.id}', ${rIdx})">✕</button></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('mainContent').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;">
+          <button class="btn-secondary" style="padding:6px 10px;" onclick="switchTab('designs')">← Back</button>
+          <select class="field-select" style="flex:1;padding:6px 8px;font-weight:800;font-size:12.5px;" onchange="state.selectedDesignId=this.value;renderSizesTab();">
+            ${state.designs.map((x) => `<option value="${x.id}" ${x.id === d.id ? 'selected' : ''}>${escapeHtml(x.designNo)} • ${escapeHtml(x.name)}</option>`).join('')}
+          </select>
+          <button class="mini-icon-btn" onclick="shareDesignSpec('${d.id}')" title="WhatsApp Spec">📤</button>
+          <button class="mini-icon-btn" onclick="openDesignForm('${d.id}')" title="Edit">✏️</button>
+          <button class="mini-icon-btn del" onclick="deleteDesign('${d.id}')" title="Delete">🗑️</button>
+        </div>
+
+        <div class="photo-grid">${photosHtml}</div>
+
+        <div class="info-pills">
+          <span class="info-pill">🧵 ${escapeHtml(d.fabric || 'Fabric N/A')}</span>
+          <span class="info-pill">📏 Panna: ${escapeHtml(d.panna || '44"')}</span>
+          <span class="info-pill">✂️ Avg: ${escapeHtml(d.avg || '-')} m</span>
+          ${d.rack ? `<span class="info-pill">📍 ${escapeHtml(d.rack)}</span>` : ''}
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📏 ${t('sizeChart')} (${state.unit})</span>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-secondary" style="padding:4px 8px;font-size:11px;" onclick="state.unit=state.unit==='IN'?'CM':'IN';renderSizesTab();">${state.unit === 'IN' ? '→ CM' : '→ IN'}</button>
+              <button class="btn-amber" style="padding:4px 9px;font-size:11px;" onclick="autoGradeSizes('${d.id}')">⚡ Auto-Grade</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="size-table">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  ${fields.map((f, fIdx) => `<th>${escapeHtml(f)} ${fIdx >= 5 ? `<span style="color:var(--danger);cursor:pointer;" onclick="deleteMeasCol('${d.id}',${fIdx})">×</span>` : ''}</th>`).join('')}
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>${tableRows}</tbody>
+            </table>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button class="btn-secondary" style="font-size:11px;padding:5px 10px;" onclick="addSizeRow('${d.id}')">+ Add Size Row</button>
+            <button class="btn-secondary" style="font-size:11px;padding:5px 10px;" onclick="addMeasCol('${d.id}')">+ Add Column</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✂️ ${t('cuttingNote')}</div>
+          <textarea class="field-textarea" placeholder="Add margin, shrinkage or stitching notes..." onchange="updateDesignNote('${d.id}', this.value)">${escapeHtml(d.note || '')}</textarea>
+        </div>
+      `;
+    }
+
+    function triggerDetailReplace(designId, idx) {
+      state.detailReplaceTarget = { designId, idx };
+      const inp = document.getElementById('detailReplaceInput');
+      inp.value = ''; inp.click();
+    }
+    function triggerDetailAddPhoto(designId) {
+      state.detailAddDesignId = designId;
+      const inp = document.getElementById('detailAddInput');
+      inp.value = ''; inp.click();
+    }
+    async function handleDetailPhotoReplace(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !state.detailReplaceTarget) return;
+      const { designId, idx } = state.detailReplaceTarget;
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d) return;
+      try {
+        const { dataUrl, thumbUrl, kb } = await compressPhotoFile(file);
+        const pid = (d.photos[idx] && d.photos[idx].id) || ('ph_' + Date.now());
+        if (!d.photos[idx]) d.photos[idx] = { id: pid, label: 'Photo ' + (idx + 1), isCover: idx === 0 };
+        state.photosMap[pid] = dataUrl;
+        state.thumbsMap[pid] = thumbUrl;
+        d.updatedAt = Date.now();
+        await saveDesignAndSync(d, [pid]);
+        renderSizesTab();
+        showToast('Photo saved (' + kb + ' KB)');
+      } catch (err) { showToast(err.message || 'Image error'); }
+    }
+    async function handleDetailAddPhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !state.detailAddDesignId) return;
+      const d = state.designs.find((x) => x.id === state.detailAddDesignId);
+      if (!d) return;
+      try {
+        const { dataUrl, thumbUrl, kb } = await compressPhotoFile(file);
+        const label = await showDialog({ title: 'Photo Label', message: 'e.g. Neck Detail, Dupatta, Embroidery', isPrompt: true, placeholder: 'Photo ' + (d.photos.length + 1), okText: 'Save' });
+        const pid = 'ph_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        state.photosMap[pid] = dataUrl;
+        state.thumbsMap[pid] = thumbUrl;
+        d.photos.push({ id: pid, label: label || ('Photo ' + (d.photos.length + 1)), isCover: d.photos.length === 0 });
+        d.updatedAt = Date.now();
+        await saveDesignAndSync(d, [pid]);
+        renderSizesTab();
+        showToast('Photo #' + d.photos.length + ' added (' + kb + ' KB)');
+      } catch (err) { showToast(err.message || 'Image error'); }
+    }
+    async function deleteSinglePhoto(designId, idx) {
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d || !d.photos[idx]) return;
+      const ok = await showDialog({ title: 'Delete Photo', message: 'Delete "' + (d.photos[idx].label || 'Photo') + '"?', okText: 'Delete', isDanger: true });
+      if (!ok) return;
+      const pid = d.photos[idx].id;
+      delete state.photosMap[pid]; delete state.thumbsMap[pid];
+      if (idx >= 4) d.photos.splice(idx, 1);
+      d.updatedAt = Date.now();
+      await saveDesignAndSync(d);
+      if (window.CloudSync && window.CloudSync.deletePhotoCloud) window.CloudSync.deletePhotoCloud(pid);
+      renderSizesTab();
+      showToast('Photo deleted');
+    }
+    async function updateMeasCell(designId, sz, field, rawVal) {
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d) return;
+      if (!d.measurements) d.measurements = {};
+      if (!d.measurements[sz]) d.measurements[sz] = {};
+      let val = rawVal.trim();
+      if (state.unit === 'CM' && val && !isNaN(parseFloat(val))) val = (parseFloat(val) / 2.54).toFixed(2);
+      d.measurements[sz][field] = val;
+      d.updatedAt = Date.now();
+      await saveDesignAndSync(d);
+    }
+    async function addSizeRow(designId) {
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d) return;
+      const sz = await showDialog({ title: 'Add Size Row', message: 'e.g. XS, 3XL, 4XL, 5XL, 42', isPrompt: true, placeholder: 'Size name', okText: 'Add' });
+      if (!sz || d.sizes.includes(sz)) return;
+      d.sizes.push(sz);
+      await saveDesignAndSync(d);
+      renderSizesTab();
+    }
+    async function deleteSizeRow(designId, rIdx) {
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d || d.sizes.length <= 1) return;
+      const ok = await showDialog({ title: 'Delete Row', message: 'Remove size "' + d.sizes[rIdx] + '"?', okText: 'Delete', isDanger: true });
+      if (!ok) return;
+      d.sizes.splice(rIdx, 1);
+      await saveDesignAndSync(d);
+      renderSizesTab();
+    }
+    async function addMeasCol(designId) {
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d) return;
+      const col = await showDialog({ title: 'Add Column', message: 'e.g. Armhole, Hip, Thigh, Bottom', isPrompt: true, placeholder: 'Column name', okText: 'Add' });
+      if (!col || d.fields.includes(col)) return;
+      d.fields.push(col);
+      await saveDesignAndSync(d);
+      renderSizesTab();
+    }
+    async function deleteMeasCol(designId, fIdx) {
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d) return;
+      d.fields.splice(fIdx, 1);
+      await saveDesignAndSync(d);
+      renderSizesTab();
+    }
+    async function autoGradeSizes(designId) {
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d) return;
+      const baseSz = d.sizes.includes('M') ? 'M' : d.sizes[0];
+      const baseIdx = d.sizes.indexOf(baseSz);
+      const baseRow = (d.measurements && d.measurements[baseSz]) || {};
+      const increments = { Length: 0.5, Chest: 2, Waist: 2, Hip: 2, Shoulder: 0.5, Sleeve: 0.5 };
+      if (!d.measurements) d.measurements = {};
+      d.sizes.forEach((sz, idx) => {
+        if (idx === baseIdx) return;
+        const diff = idx - baseIdx;
+        if (!d.measurements[sz]) d.measurements[sz] = {};
+        d.fields.forEach((f) => {
+          const bv = parseFloat(baseRow[f]);
+          if (!isNaN(bv)) d.measurements[sz][f] = String(Number((bv + diff * (increments[f] || 1)).toFixed(2)));
+        });
+      });
+      await saveDesignAndSync(d);
+      renderSizesTab();
+      showToast('Auto-graded all sizes from ' + baseSz + ' ⚡');
+    }
+    async function updateDesignNote(designId, val) {
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d) return;
+      d.note = val; d.updatedAt = Date.now();
+      await saveDesignAndSync(d);
+    }
+    function shareDesignSpec(designId) {
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d) return;
+      const lines = [
+        '✂️ *' + d.designNo + ' • ' + d.name + '*',
+        'Category: ' + d.category + ' | Fabric: ' + (d.fabric || '-'),
+        'Panna: ' + (d.panna || '-') + ' | Avg: ' + (d.avg || '-') + 'm',
+        d.rack ? ('Pattern Location: ' + d.rack) : '',
+        '', '*Size Chart (Inches):*'
+      ];
+      (d.sizes || []).forEach((sz) => {
+        const r = (d.measurements && d.measurements[sz]) || {};
+        lines.push(sz + ': ' + (d.fields || []).map((f) => f + ' ' + (r[f] || '-')).join(', '));
+      });
+      if (d.note) lines.push('', 'Note: ' + d.note);
+      copyText(lines.filter(Boolean).join('\n'));
+    }
+
+    /* Lightbox */
+    function openLightbox(designId, idx) {
+      const d = state.designs.find((x) => x.id === designId);
+      if (!d) return;
+      state.lbDesignId = designId;
+      state.lbPhotos = d.photos.map((p, origIdx) => ({ src: state.photosMap[p.id], label: (origIdx + 1) + '. ' + p.label, origIdx })).filter((x) => x.src);
+      state.lbIdx = Math.max(0, state.lbPhotos.findIndex((x) => x.origIdx === idx));
+      state.lbScale = 1;
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function renderLightbox() {
+      const cur = state.lbPhotos[state.lbIdx];
+      if (!cur) { closeLightbox(); return; }
+      document.getElementById('lbTitle').textContent = cur.label + ' (' + (state.lbIdx + 1) + ' / ' + state.lbPhotos.length + ')';
+      const img = document.getElementById('lbImg');
+      img.src = cur.src;
+      img.style.transform = 'scale(' + state.lbScale + ')';
+    }
+    function lbStep(dir) { if (!state.lbPhotos.length) return; state.lbIdx = (state.lbIdx + dir + state.lbPhotos.length) % state.lbPhotos.length; state.lbScale = 1; renderLightbox(); }
+    function lbZoom(delta) { state.lbScale = Math.min(3, Math.max(0.6, state.lbScale + delta)); renderLightbox(); }
+    function lbReset() { state.lbScale = 1; renderLightbox(); }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    async function lbDeleteCurrent() {
+      const cur = state.lbPhotos[state.lbIdx];
+      if (!cur) return;
+      closeLightbox();
+      await deleteSinglePhoto(state.lbDesignId, cur.origIdx);
+    }
+
+    /* ======================================================================
+       ADD / EDIT DESIGN MODAL
+       ====================================================================== */
+    function openDesignForm(id = null) {
+      if (id) {
+        const ex = state.designs.find((x) => x.id === id);
+        if (!ex) return;
+        state.editingDesign = JSON.parse(JSON.stringify(ex));
+        document.getElementById('designModalTitle').textContent = 'Edit • ' + ex.designNo;
+      } else {
+        state.editingDesign = {
+          id: 'des_' + Date.now(),
+          designNo: 'D-' + (1000 + state.designs.length * 15 + 1),
+          name: '', category: state.categories[0] || 'Kurti',
+          fabric: '', panna: '44"', avg: '', rack: '', favorite: false,
+          photos: DEFAULT_PHOTO_LABELS.map((lbl, i) => ({ id: 'ph_' + Date.now() + '_' + i, label: lbl, isCover: i === 0 })),
+          sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
+          fields: [...DEFAULT_FIELDS], measurements: {}, note: '', updatedAt: Date.now()
+        };
+        document.getElementById('designModalTitle').textContent = t('newDesign');
+      }
+      renderDesignFormModal();
+      openModal('designModal');
+    }
+
+    function renderDesignFormModal() {
+      const d = state.editingDesign;
+      const slotsHtml = d.photos.map((p, i) => {
+        const src = state.photosMap[p.id];
+        return `
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:6px;">
+            <div class="photo-tile" style="margin-bottom:5px;" onclick="document.getElementById('fPhoto_${i}').click()">
+              <span class="photo-tile-label">#${i + 1}</span>
+              ${src ? `<img src="${src}" alt="slot" />` : `<div style="color:var(--muted);font-size:11px;text-align:center;">📷<br/>Upload</div>`}
+              <input type="file" id="fPhoto_${i}" accept="image/*" style="display:none;" onchange="handleFormPhotoUpload(event, ${i})" />
+            </div>
+            <input class="field-input" style="padding:5px 7px;font-size:11.5px;margin-bottom:5px;" value="${escapeHtml(p.label)}" oninput="state.editingDesign.photos[${i}].label=this.value" />
+            <div style="display:flex;justify-content:space-between;gap:4px;">
+              <button type="button" class="btn-secondary" style="padding:3px 7px;font-size:10px;${p.isCover ? 'background:var(--amber);border-color:var(--amber);' : ''}" onclick="setFormCover(${i})">${p.isCover ? '★ Cover' : 'Set Cover'}</button>
+              ${d.photos.length > 1 ? `<button type="button" class="btn-danger-soft" style="padding:3px 7px;font-size:10px;" onclick="removeFormSlot(${i})">🗑️</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('designModalBody').innerHTML = `
+        <div class="form-grid-2">
+          <div class="field-group"><label>Design No. *</label><input class="field-input" value="${escapeHtml(d.designNo)}" oninput="state.editingDesign.designNo=this.value" /></div>
+          <div class="field-group"><label>Category</label>
+            <select class="field-select" onchange="state.editingDesign.category=this.value">
+              ${state.categories.map((c) => `<option value="${escapeHtml(c)}" ${d.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="field-group"><label>Product Name *</label><input class="field-input" placeholder="e.g. Anarkali Kurti" value="${escapeHtml(d.name)}" oninput="state.editingDesign.name=this.value" /></div>
+        <div class="form-grid-2">
+          <div class="field-group"><label>Fabric</label><input class="field-input" placeholder="Rayon 14kg" value="${escapeHtml(d.fabric)}" oninput="state.editingDesign.fabric=this.value" /></div>
+          <div class="field-group"><label>Panna (Width)</label><input class="field-input" placeholder='44" or 58"' value="${escapeHtml(d.panna)}" oninput="state.editingDesign.panna=this.value" /></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group"><label>Avg / Piece (m)</label><input class="field-input" placeholder="2.25" value="${escapeHtml(d.avg)}" oninput="state.editingDesign.avg=this.value" /></div>
+          <div class="field-group"><label>Pattern Rack / Hook</label><input class="field-input" placeholder="Rack B • Hook 14" value="${escapeHtml(d.rack)}" oninput="state.editingDesign.rack=this.value" /></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 6px 0;">
+          <strong style="font-size:12.5px;color:var(--navy);">📷 Photos (${d.photos.length} Slots)</strong>
+          <button type="button" class="chip add-chip" style="padding:4px 10px;font-size:11px;" onclick="addFormPhotoSlot()">+ Add More Photo</button>
+        </div>
+        <div class="chip-strip" style="margin-bottom:8px;">
+          ${QUICK_PHOTO_LABELS.map((l) => `<button type="button" class="chip" style="padding:4px 8px;font-size:10.5px;" onclick="addFormPhotoSlot('${escapeHtml(l)}')">+ ${escapeHtml(l)}</button>`).join('')}
+        </div>
+        <div class="photo-grid">${slotsHtml}</div>
+      `;
+
+      const isEx = state.designs.some((x) => x.id === d.id);
+      document.getElementById('designModalFooter').innerHTML = `
+        ${isEx ? `<button class="btn-danger-soft" style="margin-right:auto;" onclick="deleteDesign('${d.id}')">🗑️ Delete</button>` : ''}
+        <button class="btn-secondary" onclick="closeModal('designModal')">${t('cancel')}</button>
+        <button class="btn-amber" onclick="saveDesignForm()">${t('save')}</button>
+      `;
+    }
+
+    async function handleFormPhotoUpload(e, idx) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const { dataUrl, thumbUrl, kb } = await compressPhotoFile(file);
+        const pid = state.editingDesign.photos[idx].id || ('ph_' + Date.now() + '_' + idx);
+        state.editingDesign.photos[idx].id = pid;
+        state.photosMap[pid] = dataUrl;
+        state.thumbsMap[pid] = thumbUrl;
+        renderDesignFormModal();
+        showToast('Photo compressed (' + kb + ' KB)');
+      } catch (err) { showToast(err.message || 'Image error'); }
+    }
+    function addFormPhotoSlot(preset = '') {
+      const n = state.editingDesign.photos.length + 1;
+      state.editingDesign.photos.push({ id: 'ph_' + Date.now() + '_' + n, label: preset || ('Photo ' + n), isCover: false });
+      renderDesignFormModal();
+    }
+    function setFormCover(idx) { state.editingDesign.photos.forEach((p, i) => { p.isCover = (i === idx); }); renderDesignFormModal(); }
+    function removeFormSlot(idx) { state.editingDesign.photos.splice(idx, 1); renderDesignFormModal(); }
+    async function saveDesignForm() {
+      const d = state.editingDesign;
+      if (!d.designNo.trim() || !d.name.trim()) { showToast('Design No. & Name required'); return; }
+      d.updatedAt = Date.now();
+      const idx = state.designs.findIndex((x) => x.id === d.id);
+      if (idx >= 0) state.designs[idx] = d;
+      else state.designs.unshift(d);
+      state.selectedDesignId = d.id;
+      const uploadedIds = d.photos.map((p) => p.id).filter((pid) => state.photosMap[pid]);
+      await saveDesignAndSync(d, uploadedIds);
+      closeModal('designModal');
+      renderApp();
+      showToast('Design saved ✓');
+    }
+
+    /* ======================================================================
+       TAB 3: 4-MODE PRO CUTTING CALCULATOR (WITH XS–5XL SYNC TO LOTS)
+       ====================================================================== */
+    function toEighthFraction(val) {
+      const whole = Math.floor(val);
+      const eighths = Math.round((val - whole) * 8);
+      if (eighths === 0) return whole + '"';
+      if (eighths === 8) return (whole + 1) + '"';
+      const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+      const g = gcd(eighths, 8);
+      return whole + ' ' + (eighths / g) + '/' + (8 / g) + '"';
+    }
+
+    function renderCalculatorTab() {
+      const c = state.calc;
+      const segHtml = `
+        <div class="seg-tabs">
+          <button class="seg-btn ${state.calcMode === 'layer' ? 'active' : ''}" onclick="state.calcMode='layer';renderCalculatorTab();">${t('calcLayer')}</button>
+          <button class="seg-btn ${state.calcMode === 'shrink' ? 'active' : ''}" onclick="state.calcMode='shrink';renderCalculatorTab();">${t('calcShrink')}</button>
+          <button class="seg-btn ${state.calcMode === 'roll' ? 'active' : ''}" onclick="state.calcMode='roll';renderCalculatorTab();">${t('calcRoll')}</button>
+          <button class="seg-btn ${state.calcMode === 'acc' ? 'active' : ''}" onclick="state.calcMode='acc';renderCalculatorTab();">${t('calcAcc')}</button>
+        </div>
+      `;
+
+      let bodyHtml = '';
+      if (state.calcMode === 'layer') {
+        const sizesList = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
+        const layers = parseFloat(c.layers) || 0;
+        const totalRatio = sizesList.reduce((sum, sz) => sum + (Number(c.ratios[sz]) || 0), 0);
+        const totalPcs = totalRatio * layers;
+        const effMarker = (parseFloat(c.markerLen) || 0) + (parseFloat(c.endBitCm) || 0) / 100;
+        const totalFab = effMarker * layers * (1 + (parseFloat(c.shrinkPct) || 0) / 100);
+        const avgPc = totalPcs > 0 ? totalFab / totalPcs : 0;
+        const costPc = avgPc * (parseFloat(c.ratePerM) || 0);
+        const liningTotal = totalPcs * (parseFloat(c.liningAvg) || 0);
+
+        const activeBreakdown = sizesList
+          .filter((sz) => (Number(c.ratios[sz]) || 0) > 0)
+          .map((sz) => `<span class="sz-pill">${sz}<span>${(Number(c.ratios[sz]) || 0) * layers}</span></span>`)
+          .join('');
+
+        bodyHtml = `
+          <div class="card">
+            <div class="card-title"><span>Size Ratio XS–5XL (Per Layer: ${totalRatio} Pcs)</span></div>
+            <div class="ratio-grid">
+              ${sizesList.map((sz) => `
+                <div class="ratio-box">
+                  <div class="ratio-box-lbl">${sz}</div>
+                  <div class="ratio-ctrl">
+                    <button class="ratio-btn" onclick="stepRatio('${sz}', -1)">−</button>
+                    <strong>${c.ratios[sz] || 0}</strong>
+                    <button class="ratio-btn" onclick="stepRatio('${sz}', 1)">+</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            ${activeBreakdown ? `<div class="size-pills-bar" style="margin-top:9px;margin-bottom:0;">${activeBreakdown}</div>` : ''}
+          </div>
+          <div class="card">
+            <div class="form-grid-2">
+              <div class="field-group"><label>Layers (Palla)</label><input type="number" class="field-input" value="${c.layers}" oninput="state.calc.layers=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>Marker Length (m)</label><input type="number" step="0.1" class="field-input" value="${c.markerLen}" oninput="state.calc.markerLen=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>End-Bit (cm)</label><input type="number" class="field-input" value="${c.endBitCm}" oninput="state.calc.endBitCm=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>Shrinkage %</label><input type="number" step="0.5" class="field-input" value="${c.shrinkPct}" oninput="state.calc.shrinkPct=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>Rate / Meter (₹)</label><input type="number" class="field-input" value="${c.ratePerM}" oninput="state.calc.ratePerM=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>Lining Avg/Pc (m)</label><input type="number" step="0.1" class="field-input" value="${c.liningAvg}" oninput="state.calc.liningAvg=this.value;renderCalculatorTab();" /></div>
+            </div>
+          </div>
+          <div class="calc-summary">
+            <div style="font-size:11.5px;color:#cbd5e1;font-weight:700;">Total Pieces</div>
+            <div class="calc-big">${totalPcs} Pcs</div>
+            <div class="calc-grid-2">
+              <div><div style="font-size:11px;color:#cbd5e1;">Main Fabric</div><div style="font-size:16px;font-weight:800;color:var(--amber);">${totalFab.toFixed(1)} m</div></div>
+              <div><div style="font-size:11px;color:#cbd5e1;">Avg / Piece</div><div style="font-size:16px;font-weight:800;color:var(--amber);">${avgPc.toFixed(2)} m</div></div>
+              <div><div style="font-size:11px;color:#cbd5e1;">Lining (Aster)</div><div style="font-size:15px;font-weight:800;">${liningTotal.toFixed(1)} m</div></div>
+              <div><div style="font-size:11px;color:#cbd5e1;">Fabric Cost / Pc</div><div style="font-size:15px;font-weight:800;">₹${costPc.toFixed(1)}</div></div>
+            </div>
+            <button class="btn-amber" style="width:100%;" onclick="saveCalcToLot(${totalPcs}, ${totalFab.toFixed(1)}, ${liningTotal.toFixed(1)})">📋 ${t('saveToLot')} (Auto-Fill Sizes)</button>
+          </div>
+        `;
+      } else if (state.calcMode === 'shrink') {
+        const orig = parseFloat(c.origMeas) || 0;
+        const pct = parseFloat(c.shrinkPct) || 0;
+        const cutVal = orig * (1 + pct / 100);
+        const wb = parseFloat(c.washBefore) || 1;
+        const wa = parseFloat(c.washAfter) || 0;
+        const washPct = ((wb - wa) / wb) * 100;
+
+        bodyHtml = `
+          <div class="card">
+            <div class="card-title">📏 Cut Measurement with Shrinkage</div>
+            <div class="form-grid-2">
+              <div class="field-group"><label>Finished Size (Inch)</label><input type="number" step="0.25" class="field-input" value="${c.origMeas}" oninput="state.calc.origMeas=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>Shrinkage (%)</label><input type="number" step="0.5" class="field-input" value="${c.shrinkPct}" oninput="state.calc.shrinkPct=this.value;renderCalculatorTab();" /></div>
+            </div>
+            <div class="calc-summary" style="margin-bottom:0;">
+              <div style="font-size:11.5px;color:#cbd5e1;">Exact Cutting Measurement</div>
+              <div class="calc-big">${cutVal.toFixed(2)}" &nbsp;<span style="font-size:18px;color:#ffffff;">(${toEighthFraction(cutVal)})</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🧺 Wash Test Shrinkage Finder</div>
+            <div class="form-grid-2">
+              <div class="field-group"><label>Before Wash (Inch)</label><input type="number" step="0.1" class="field-input" value="${c.washBefore}" oninput="state.calc.washBefore=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>After Wash (Inch)</label><input type="number" step="0.1" class="field-input" value="${c.washAfter}" oninput="state.calc.washAfter=this.value;renderCalculatorTab();" /></div>
+            </div>
+            <div style="font-weight:800;color:var(--danger);font-size:15px;">Detected Shrinkage: ${washPct.toFixed(2)}%</div>
+          </div>
+        `;
+      } else if (state.calcMode === 'roll') {
+        const rolls = String(c.rollList || '').split(/[\s,]+/).map(parseFloat).filter((n) => !isNaN(n) && n > 0);
+        const mk = (parseFloat(c.rollMarker) || 1) + (parseFloat(c.rollEndBitCm) || 0) / 100;
+        const rt = parseFloat(c.rollRatio) || 1;
+        let totL = 0, totUsed = 0, totRem = 0;
+        const rows = rolls.map((len, i) => {
+          const lay = Math.floor(len / mk);
+          const used = lay * mk;
+          const rem = Math.max(0, len - used);
+          totL += lay; totUsed += used; totRem += rem;
+          return `<tr><td>Roll #${i + 1}</td><td>${len}m</td><td><strong>${lay}</strong></td><td>${lay * rt}</td><td>${used.toFixed(1)}m</td><td>${rem.toFixed(2)}m</td></tr>`;
+        }).join('');
+
+        bodyHtml = `
+          <div class="card">
+            <div class="card-title">🧵 Multi-Roll / Thaan Planner</div>
+            <div class="field-group"><label>Roll Lengths in Meters (comma separated)</label><input class="field-input" value="${escapeHtml(c.rollList)}" oninput="state.calc.rollList=this.value;renderCalculatorTab();" /></div>
+            <div class="form-grid-2">
+              <div class="field-group"><label>Marker Length (m)</label><input type="number" step="0.1" class="field-input" value="${c.rollMarker}" oninput="state.calc.rollMarker=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>End-Bit (cm)</label><input type="number" class="field-input" value="${c.rollEndBitCm}" oninput="state.calc.rollEndBitCm=this.value;renderCalculatorTab();" /></div>
+            </div>
+            <div class="field-group" style="margin-bottom:0;"><label>Ratio / Layer (Pcs)</label><input type="number" class="field-input" value="${c.rollRatio}" oninput="state.calc.rollRatio=this.value;renderCalculatorTab();" /></div>
+          </div>
+          <div class="calc-summary">
+            <div style="font-size:11.5px;color:#cbd5e1;">Grand Total Cuttable</div>
+            <div class="calc-big">${totL * rt} Pcs</div>
+            <div class="calc-grid-2" style="margin-bottom:0;">
+              <div><div style="font-size:11px;color:#cbd5e1;">Total Layers</div><div style="font-size:15px;font-weight:800;color:var(--amber);">${totL} Layers</div></div>
+              <div><div style="font-size:11px;color:#cbd5e1;">Used / Leftover</div><div style="font-size:15px;font-weight:800;color:var(--amber);">${totUsed.toFixed(1)}m / ${totRem.toFixed(2)}m</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table class="size-table">
+                <thead><tr><th>Roll</th><th>Length</th><th>Layers</th><th>Pcs</th><th>Used</th><th>Leftover</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        const pcs = parseFloat(c.accPcs) || 0;
+        const totLin = pcs * (parseFloat(c.accLiningAvg) || 0);
+        const totBtn = pcs * (parseFloat(c.accButtons) || 0);
+        const totZip = pcs * (parseFloat(c.accZip) || 0);
+        const totLace = pcs * (parseFloat(c.accLaceM) || 0);
+
+        bodyHtml = `
+          <div class="card">
+            <div class="card-title">🧷 Lining (Aster) &amp; Accessories Planner</div>
+            <div class="field-group"><label>Total Pieces in Lot</label><input type="number" class="field-input" value="${c.accPcs}" oninput="state.calc.accPcs=this.value;renderCalculatorTab();" /></div>
+            <div class="form-grid-2">
+              <div class="field-group"><label>Lining Avg / Pc (m)</label><input type="number" step="0.1" class="field-input" value="${c.accLiningAvg}" oninput="state.calc.accLiningAvg=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>Buttons / Pc</label><input type="number" class="field-input" value="${c.accButtons}" oninput="state.calc.accButtons=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>Zip / Pc</label><input type="number" class="field-input" value="${c.accZip}" oninput="state.calc.accZip=this.value;renderCalculatorTab();" /></div>
+              <div class="field-group"><label>Lace / Pc (m)</label><input type="number" step="0.1" class="field-input" value="${c.accLaceM}" oninput="state.calc.accLaceM=this.value;renderCalculatorTab();" /></div>
+            </div>
+          </div>
+          <div class="calc-summary">
+            <div style="font-size:11.5px;color:#cbd5e1;font-weight:700;">Purchase List for ${pcs} Pcs</div>
+            <div class="calc-grid-2" style="margin-top:8px;">
+              <div><div style="font-size:11px;color:#cbd5e1;">Lining (Aster)</div><div style="font-size:17px;font-weight:800;color:var(--amber);">${totLin.toFixed(1)} m</div></div>
+              <div><div style="font-size:11px;color:#cbd5e1;">Total Buttons</div><div style="font-size:17px;font-weight:800;color:var(--amber);">${totBtn} Pcs</div></div>
+              <div><div style="font-size:11px;color:#cbd5e1;">Total Zips</div><div style="font-size:16px;font-weight:800;">${totZip} Pcs</div></div>
+              <div><div style="font-size:11px;color:#cbd5e1;">Total Lace</div><div style="font-size:16px;font-weight:800;">${totLace.toFixed(1)} m</div></div>
+            </div>
+            <button class="btn-amber" style="width:100%;" onclick="copyText('🧷 Material Purchase List (${pcs} Pcs)\\n• Lining (Aster): ${totLin.toFixed(1)} m\\n• Buttons: ${totBtn} pcs\\n• Zips: ${totZip} pcs\\n• Lace: ${totLace.toFixed(1)} m')">📤 Copy Purchase List</button>
+          </div>
+        `;
+      }
+
+      document.getElementById('mainContent').innerHTML = segHtml + bodyHtml;
+    }
+
+    function stepRatio(sz, delta) {
+      state.calc.ratios[sz] = Math.max(0, (Number(state.calc.ratios[sz]) || 0) + delta);
+      renderCalculatorTab();
+    }
+
+    function saveCalcToLot(pcs, fabM, linM) {
+      const layers = Number(state.calc.layers) || 0;
+      const ratios = { ...state.calc.ratios };
+      const sizeQty = {};
+      Object.keys(ratios).forEach((sz) => {
+        const q = (Number(ratios[sz]) || 0) * layers;
+        if (q > 0) sizeQty[sz] = q;
+      });
+      openLotForm(null, {
+        pcs, layers, fabricUsed: fabM, fabricIssued: fabM, liningUsed: linM,
+        sizeSystem: 'letter', sizeInputMode: 'ratio', ratios, sizeQty
+      });
+    }
+
+    /* ======================================================================
+       TAB 4: PRO CUTTING LOTS (SIZE-WISE XS–5XL, COLOR LAY & BUNDLES)
+       ====================================================================== */
+    function getStatusClass(st) {
+      if (st === 'Completed') return 'st-done';
+      if (st === 'In Cutting') return 'st-cutting';
+      if (st === 'Bundling Done') return 'st-bundling';
+      if (st === 'Sent to Stitching') return 'st-stitching';
+      return 'st-ready';
+    }
+
+    function getLotSizeList(l) {
+      const sq = l.sizeQty || {};
+      const order = l.sizeSystem === 'numeric' ? NUMERIC_SIZES : LETTER_SIZES;
+      const ordered = order.filter((sz) => (Number(sq[sz]) || 0) > 0);
+      Object.keys(sq).forEach((k) => {
+        if ((Number(sq[k]) || 0) > 0 && !ordered.includes(k)) ordered.push(k);
+      });
+      return ordered.map((sz) => ({ sz, qty: Number(sq[sz]) || 0 }));
+    }
+
+    function renderLotsTab() {
+      const today = new Date().toISOString().slice(0, 10);
+      const activeCount = state.lots.filter((l) => l.status !== 'Completed').length;
+      const todayPcs = state.lots.filter((l) => l.date === today).reduce((a, b) => a + (Number(b.pcs) || 0), 0);
+      const totalBundles = state.lots.reduce((a, l) => a + Math.ceil((Number(l.pcs) || 0) / Math.max(1, Number(l.pcsPerBundle) || 10)), 0);
+
+      const q = (state.lotSearch || '').toLowerCase().trim();
+      const filteredLots = state.lots.filter((l) => {
+        const matchSt = state.lotStatusFilter === 'All' || l.status === state.lotStatusFilter;
+        const matchQ = !q
+          || String(l.lotNo || '').toLowerCase().includes(q)
+          || String(l.designNo || '').toLowerCase().includes(q)
+          || String(l.designName || '').toLowerCase().includes(q)
+          || String(l.party || '').toLowerCase().includes(q)
+          || String(l.karigar || '').toLowerCase().includes(q);
+        return matchSt && matchQ;
+      });
+
+      const lotsHtml = filteredLots.length ? filteredLots.map((l) => {
+        const szList = getLotSizeList(l);
+        const pcs = Number(l.pcs) || 0;
+        const fabUsed = Number(l.fabricUsed || l.fabricM) || 0;
+        const actualAvg = pcs > 0 && fabUsed > 0 ? (fabUsed / pcs).toFixed(2) : '-';
+        const bundles = Math.ceil(pcs / Math.max(1, Number(l.pcsPerBundle) || 10));
+        const bill = (Number(l.ratePerPc) || 0) * pcs;
+
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:5px;">
+              <div style="min-width:0;">
+                <div style="font-weight:800;color:var(--navy);font-size:13.5px;">Lot #${escapeHtml(l.lotNo)} • ${escapeHtml(l.designNo)} ${escapeHtml(l.designName)}</div>
+                <div style="font-size:11px;color:var(--muted);">🏢 ${escapeHtml(l.party || 'Self')} ${l.karigar ? '• 🧵 ' + escapeHtml(l.karigar) : ''} • 📅 ${escapeHtml(l.date)}</div>
+              </div>
+              <button class="status-badge ${getStatusClass(l.status)}" onclick="cycleLotStatus('${l.id}')" title="Tap to change status">${escapeHtml(l.status)}</button>
+            </div>
+
+            ${szList.length ? `
+              <div class="size-pills-bar">
+                ${szList.map((s) => `<span class="sz-pill">${escapeHtml(s.sz)}<span>${s.qty}</span></span>`).join('')}
+                <span class="sz-pill" style="background:var(--navy);color:#ffffff;border-color:var(--navy);">Total<span style="color:var(--amber);">${pcs}</span></span>
+              </div>
+            ` : ''}
+
+            ${Array.isArray(l.colors) && l.colors.length ? `
+              <div class="color-chips-bar">
+                ${l.colors.map((c) => `<span class="color-chip">🎨 ${escapeHtml(c.name)}: ${c.layers}L</span>`).join('')}
+              </div>
+            ` : ''}
+
+            <div style="font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:8px;">
+              📚 ${l.layers || 0} Palla • 🧵 ${fabUsed}m (Avg ${actualAvg}m) • 📦 ${bundles} Bundles ${bill > 0 ? '• ₹' + bill : ''}
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid #f1f5f9;padding-top:8px;">
+              <div style="display:flex;gap:5px;">
+                <button class="btn-navy" style="padding:5px 10px;font-size:11px;" onclick="openCuttingSlipModal('${l.id}')">📋 Cutting Slip</button>
+                <button class="btn-secondary" style="padding:5px 9px;font-size:11px;" onclick="copyLotWhatsApp('${l.id}')">📤 WA</button>
+              </div>
+              <div class="card-mini-btns">
+                <button class="mini-icon-btn" onclick="openLotForm('${l.id}')" title="Edit">✏️</button>
+                <button class="mini-icon-btn del" onclick="deleteLot('${l.id}')" title="Delete">🗑️</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('') : `<div class="card" style="text-align:center;color:var(--muted);padding:24px;">No cutting lots found.</div>`;
+
+      document.getElementById('mainContent').innerHTML = `
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-lbl">${t('activeLots')}</div><div class="stat-num">${activeCount}</div></div>
+          <div class="stat-card"><div class="stat-lbl">${t('todayCut')}</div><div class="stat-num">${todayPcs}</div></div>
+          <div class="stat-card"><div class="stat-lbl">${t('bundles')}</div><div class="stat-num">${totalBundles}</div></div>
+        </div>
+
+        <div class="search-row">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search Lot #, Design, Party, Karigar..." value="${escapeHtml(state.lotSearch)}" oninput="state.lotSearch=this.value;renderLotsTab();" />
+          </div>
+          <button class="btn-amber" onclick="openLotForm()">${t('newLot')}</button>
+        </div>
+
+        <div class="chip-strip">
+          <button class="chip ${state.lotStatusFilter === 'All' ? 'active' : ''}" onclick="state.lotStatusFilter='All';renderLotsTab();">All</button>
+          ${LOT_STATUSES.map((st) => `<button class="chip ${state.lotStatusFilter === st ? 'active' : ''}" onclick="state.lotStatusFilter='${st}';renderLotsTab();">${st}</button>`).join('')}
+        </div>
+
+        ${lotsHtml}
+
+        <div class="card no-print">
+          <div class="card-title">💾 Backup, Restore &amp; Export</div>
+          <div class="form-grid-2" style="margin-bottom:8px;">
+            <button class="btn-secondary" onclick="exportBackupJson()">⬇️ ${t('backup')}</button>
+            <button class="btn-secondary" onclick="document.getElementById('restoreJsonInput').click()">⬆️ ${t('restore')}</button>
+          </div>
+          <div class="form-grid-2">
+            <button class="btn-navy" onclick="window.print()">📄 ${t('pdf')}</button>
+            <button class="btn-danger-soft" onclick="resetAllData()">🗑️ ${t('reset')}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ======================================================================
+       + NEW LOT / EDIT LOT MODAL (PRO SIZE-WISE, COLOR-WISE & BUNDLES)
+       ====================================================================== */
+    function openLotForm(id = null, prefill = {}) {
+      if (id) {
+        const ex = state.lots.find((x) => x.id === id);
+        if (!ex) return;
+        state.editingLot = JSON.parse(JSON.stringify(ex));
+        if (!state.editingLot.sizeQty) state.editingLot.sizeQty = {};
+        if (!state.editingLot.ratios) state.editingLot.ratios = {};
+        if (!state.editingLot.colors) state.editingLot.colors = [];
+        document.getElementById('lotModalTitle').textContent = 'Edit Lot #' + ex.lotNo;
+      } else {
+        const maxLot = state.lots.reduce((m, l) => Math.max(m, parseInt(l.lotNo, 10) || 400), 409);
+        const firstDes = state.designs[0] || { designNo: 'D-1001', name: 'New Design', fabric: '', panna: '44"', avg: '' };
+        state.editingLot = {
+          id: 'lot_' + Date.now(),
+          lotNo: String(maxLot + 1),
+          date: new Date().toISOString().slice(0, 10),
+          designNo: firstDes.designNo,
+          designName: firstDes.name,
+          party: '',
+          karigar: '',
+          status: 'Pattern Ready',
+          sizeSystem: prefill.sizeSystem || 'letter',
+          sizeInputMode: prefill.sizeInputMode || 'direct',
+          layers: prefill.layers != null ? prefill.layers : 20,
+          ratios: prefill.ratios || { S: 1, M: 2, L: 2, XL: 1, '2XL': 1 },
+          sizeQty: prefill.sizeQty || { S: 20, M: 40, L: 40, XL: 20, '2XL': 20 },
+          pcs: prefill.pcs != null ? prefill.pcs : 140,
+          colors: prefill.colors || [],
+          fabricName: firstDes.fabric || '',
+          panna: firstDes.panna || '44"',
+          fabricIssued: prefill.fabricIssued != null ? prefill.fabricIssued : 0,
+          fabricUsed: prefill.fabricUsed != null ? prefill.fabricUsed : 0,
+          liningUsed: prefill.liningUsed != null ? prefill.liningUsed : 0,
+          pcsPerBundle: 10,
+          ratePerPc: 0,
+          note: ''
+        };
+        document.getElementById('lotModalTitle').textContent = t('newLot');
+      }
+      renderLotFormModal();
+      openModal('lotModal');
+    }
+
+    function recalcLotTotals() {
+      const l = state.editingLot;
+      const szList = l.sizeSystem === 'numeric' ? NUMERIC_SIZES : LETTER_SIZES;
+      let total = 0;
+      if (l.sizeInputMode === 'ratio') {
+        const lay = Number(l.layers) || 0;
+        szList.forEach((sz) => {
+          const q = (Number(l.ratios[sz]) || 0) * lay;
+          l.sizeQty[sz] = q;
+          total += q;
+        });
+      } else {
+        szList.forEach((sz) => {
+          total += Number(l.sizeQty[sz]) || 0;
+        });
+      }
+      l.pcs = total;
+    }
+
+    function renderLotFormModal() {
+      recalcLotTotals();
+      const l = state.editingLot;
+      const szList = l.sizeSystem === 'numeric' ? NUMERIC_SIZES : LETTER_SIZES;
+      const activePills = szList
+        .filter((sz) => (Number(l.sizeQty[sz]) || 0) > 0)
+        .map((sz) => `<span class="sz-pill">${sz}<span>${l.sizeQty[sz]}</span></span>`)
+        .join('');
+
+      const totalColorLayers = (l.colors || []).reduce((s, c) => s + (Number(c.layers) || 0), 0);
+      const bundles = Math.ceil((Number(l.pcs) || 0) / Math.max(1, Number(l.pcsPerBundle) || 10));
+      const actualAvg = l.pcs > 0 && Number(l.fabricUsed) > 0 ? (Number(l.fabricUsed) / l.pcs).toFixed(2) : '0.00';
+      const balanceFab = (Number(l.fabricIssued) || 0) - (Number(l.fabricUsed) || 0);
+      const totalBill = (Number(l.ratePerPc) || 0) * (Number(l.pcs) || 0);
+
+      document.getElementById('lotModalBody').innerHTML = `
+        <div class="field-group">
+          <label>⚡ Quick Pick Saved Design</label>
+          <select class="field-select" onchange="pickDesignForLot(this.value)">
+            <option value="">-- Select from Designs Catalog --</option>
+            ${state.designs.map((d) => `<option value="${d.id}">${escapeHtml(d.designNo)} • ${escapeHtml(d.name)} (${escapeHtml(d.fabric || '-')})</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group"><label>Lot No. *</label><input class="field-input" value="${escapeHtml(l.lotNo)}" oninput="state.editingLot.lotNo=this.value" /></div>
+          <div class="field-group"><label>Date</label><input type="date" class="field-input" value="${escapeHtml(l.date)}" oninput="state.editingLot.date=this.value" /></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group"><label>Design No.</label><input class="field-input" value="${escapeHtml(l.designNo)}" oninput="state.editingLot.designNo=this.value" /></div>
+          <div class="field-group"><label>Design Name</label><input class="field-input" value="${escapeHtml(l.designName)}" oninput="state.editingLot.designName=this.value" /></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group"><label>Party Name</label><input class="field-input" placeholder="e.g. Shreeji Textiles" value="${escapeHtml(l.party)}" oninput="state.editingLot.party=this.value" /></div>
+          <div class="field-group"><label>Karigar / Stitching Unit</label><input class="field-input" placeholder="e.g. Ramesh Master" value="${escapeHtml(l.karigar)}" oninput="state.editingLot.karigar=this.value" /></div>
+        </div>
+        <div class="field-group">
+          <label>Status</label>
+          <select class="field-select" onchange="state.editingLot.status=this.value">
+            ${LOT_STATUSES.map((s) => `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+        </div>
+
+        <!-- SIZE-WISE PIECES SECTION -->
+        <div class="form-section-title">
+          <span>📏 Size-Wise Pieces (${l.pcs} Pcs)</span>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn-secondary" style="padding:3px 7px;font-size:10px;${l.sizeSystem === 'letter' ? 'background:var(--navy);color:#fff;' : ''}" onclick="state.editingLot.sizeSystem='letter';renderLotFormModal();">XS–5XL</button>
+            <button type="button" class="btn-secondary" style="padding:3px 7px;font-size:10px;${l.sizeSystem === 'numeric' ? 'background:var(--navy);color:#fff;' : ''}" onclick="state.editingLot.sizeSystem='numeric';renderLotFormModal();">34–50</button>
+          </div>
+        </div>
+
+        <div class="seg-tabs cols-2" style="margin-bottom:8px;">
+          <button type="button" class="seg-btn ${l.sizeInputMode === 'direct' ? 'active' : ''}" onclick="state.editingLot.sizeInputMode='direct';renderLotFormModal();">Direct Size Qty</button>
+          <button type="button" class="seg-btn ${l.sizeInputMode === 'ratio' ? 'active' : ''}" onclick="state.editingLot.sizeInputMode='ratio';renderLotFormModal();">Ratio × Layers</button>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom:8px;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label>Layers (Palla)</label>
+            <input type="number" class="field-input" value="${l.layers}" oninput="state.editingLot.layers=Number(this.value)||0;renderLotFormModal();" />
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label>Total Pieces (Auto)</label>
+            <input type="number" class="field-input" style="background:#fef3c7;font-weight:900;color:var(--navy);" value="${l.pcs}" readonly />
+          </div>
+        </div>
+
+        <div class="size-qty-grid">
+          ${szList.map((sz) => {
+            const val = l.sizeInputMode === 'ratio' ? (l.ratios[sz] || '') : (l.sizeQty[sz] || '');
+            return `
+              <div class="size-qty-cell">
+                <label>${sz}</label>
+                <input type="number" min="0" placeholder="0" value="${val}"
+                  onchange="updateLotSizeCell('${sz}', this.value)" />
+              </div>`;
+          }).join('')}
+        </div>
+
+        ${activePills ? `<div class="size-pills-bar">${activePills}<span class="sz-pill" style="background:var(--navy);color:#fff;">= ${l.pcs} Pcs</span></div>` : ''}
+
+        <!-- COLOR / SHADE LAY TRACKER -->
+        <div class="form-section-title">
+          <span>🎨 Color / Shade Layers (${totalColorLayers} Palla)</span>
+          <button type="button" class="chip add-chip" style="padding:3px 9px;font-size:10.5px;" onclick="addLotColorRow()">+ Add Color</button>
+        </div>
+        ${(l.colors || []).map((c, idx) => `
+          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;">
+            <input class="field-input" style="flex:2;" placeholder="Color (e.g. Teal)" value="${escapeHtml(c.name)}" oninput="state.editingLot.colors[${idx}].name=this.value" />
+            <input type="number" class="field-input" style="flex:1;" placeholder="Palla" value="${c.layers}" onchange="state.editingLot.colors[${idx}].layers=Number(this.value)||0;renderLotFormModal();" />
+            <button type="button" class="mini-icon-btn del" onclick="state.editingLot.colors.splice(${idx},1);renderLotFormModal();">×</button>
+          </div>
+        `).join('')}
+        ${totalColorLayers > 0 && totalColorLayers !== Number(l.layers) ? `
+          <button type="button" class="btn-secondary" style="width:100%;font-size:11px;margin-bottom:8px;" onclick="state.editingLot.layers=${totalColorLayers};renderLotFormModal();">
+            Sync Layers (Palla) to ${totalColorLayers}
+          </button>
+        ` : ''}
+
+        <!-- FABRIC, ASTER, BUNDLES & COSTING -->
+        <div class="form-section-title"><span>🧵 Fabric, Aster, Bundles &amp; Rate</span></div>
+        <div class="form-grid-2">
+          <div class="field-group"><label>Main Fabric</label><input class="field-input" value="${escapeHtml(l.fabricName || '')}" oninput="state.editingLot.fabricName=this.value" /></div>
+          <div class="field-group"><label>Panna</label><input class="field-input" value="${escapeHtml(l.panna || '44"')}" oninput="state.editingLot.panna=this.value" /></div>
+          <div class="field-group"><label>Fabric Issued (m)</label><input type="number" step="0.1" class="field-input" value="${l.fabricIssued || 0}" onchange="state.editingLot.fabricIssued=Number(this.value)||0;renderLotFormModal();" /></div>
+          <div class="field-group"><label>Fabric Used (m)</label><input type="number" step="0.1" class="field-input" value="${l.fabricUsed || 0}" onchange="state.editingLot.fabricUsed=Number(this.value)||0;renderLotFormModal();" /></div>
+          <div class="field-group"><label>Aster / Lining (m)</label><input type="number" step="0.1" class="field-input" value="${l.liningUsed || 0}" oninput="state.editingLot.liningUsed=Number(this.value)||0" /></div>
+          <div class="field-group"><label>Pcs / Bundle</label><input type="number" class="field-input" value="${l.pcsPerBundle || 10}" onchange="state.editingLot.pcsPerBundle=Number(this.value)||10;renderLotFormModal();" /></div>
+          <div class="field-group"><label>Cutting Rate / Pc (₹)</label><input type="number" step="0.5" class="field-input" value="${l.ratePerPc || 0}" onchange="state.editingLot.ratePerPc=Number(this.value)||0;renderLotFormModal();" /></div>
+          <div class="field-group"><label>Auto Summary</label>
+            <div style="font-size:11px;font-weight:800;color:var(--navy);background:#f1f5f9;padding:7px;border-radius:8px;">
+              Avg: ${actualAvg}m | Bal: ${balanceFab.toFixed(1)}m<br/>Bundles: ${bundles} | Bill: ₹${totalBill}
+            </div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Special Cutting / Karigar Note</label>
+          <textarea class="field-textarea" placeholder="e.g. Separate sleeve panel, collar fusing..." oninput="state.editingLot.note=this.value">${escapeHtml(l.note || '')}</textarea>
+        </div>
+      `;
+    }
+
+    function pickDesignForLot(desId) {
+      const d = state.designs.find((x) => x.id === desId);
+      if (!d) return;
+      state.editingLot.designNo = d.designNo;
+      state.editingLot.designName = d.name;
+      state.editingLot.fabricName = d.fabric || '';
+      state.editingLot.panna = d.panna || '44"';
+      const avgNum = parseFloat(d.avg);
+      if (!isNaN(avgNum) && state.editingLot.pcs > 0) {
+        state.editingLot.fabricUsed = Number((avgNum * state.editingLot.pcs).toFixed(1));
+      }
+      renderLotFormModal();
+    }
+
+    function updateLotSizeCell(sz, val) {
+      const n = Math.max(0, Number(val) || 0);
+      if (state.editingLot.sizeInputMode === 'ratio') state.editingLot.ratios[sz] = n;
+      else state.editingLot.sizeQty[sz] = n;
+      renderLotFormModal();
+    }
+
+    function addLotColorRow() {
+      if (!Array.isArray(state.editingLot.colors)) state.editingLot.colors = [];
+      state.editingLot.colors.push({ name: '', layers: 10 });
+      renderLotFormModal();
+    }
+
+    async function saveLotForm() {
+      recalcLotTotals();
+      const l = state.editingLot;
+      if (!l.lotNo.trim()) { showToast('Lot No. is required'); return; }
+      const idx = state.lots.findIndex((x) => x.id === l.id);
+      if (idx >= 0) state.lots[idx] = l;
+      else state.lots.unshift(l);
+      await saveAllAndSync();
+      closeModal('lotModal');
+      switchTab('lots');
+      showToast('Lot #' + l.lotNo + ' saved (' + l.pcs + ' Pcs) ✓');
+    }
+
+    async function cycleLotStatus(id) {
+      const l = state.lots.find((x) => x.id === id);
+      if (!l) return;
+      l.status = LOT_STATUSES[(LOT_STATUSES.indexOf(l.status) + 1) % LOT_STATUSES.length];
+      await saveAllAndSync();
+      renderLotsTab();
+    }
+
+    async function deleteLot(id) {
+      const ok = await showDialog({ title: 'Delete Lot', message: 'Delete this cutting lot permanently?', okText: 'Delete', isDanger: true });
+      if (!ok) return;
+      state.lots = state.lots.filter((x) => x.id !== id);
+      await saveAllAndSync();
+      renderLotsTab();
+      showToast('Lot deleted');
+    }
+
+    /* ======================================================================
+       FULL CUTTING PROGRAM / SLIP MODAL (COLOR × SIZE MATRIX + BUNDLE TAGS)
+       ====================================================================== */
+    function openCuttingSlipModal(id) {
+      const l = state.lots.find((x) => x.id === id);
+      if (!l) return;
+      const szList = getLotSizeList(l);
+      const pcs = Number(l.pcs) || 0;
+      const layers = Math.max(1, Number(l.layers) || 1);
+      const bSize = Math.max(1, Number(l.pcsPerBundle) || 10);
+      const fabIssued = Number(l.fabricIssued) || 0;
+      const fabUsed = Number(l.fabricUsed) || 0;
+      const balance = fabIssued - fabUsed;
+      const avg = pcs > 0 && fabUsed > 0 ? (fabUsed / pcs).toFixed(2) : '-';
+      const bill = (Number(l.ratePerPc) || 0) * pcs;
+
+      // Build Color × Size Matrix
+      const colors = Array.isArray(l.colors) && l.colors.length ? l.colors : [{ name: 'Main Fabric', layers: l.layers || 1 }];
+      const totalColorL = Math.max(1, colors.reduce((s, c) => s + (Number(c.layers) || 0), 0));
+      const matrixRows = colors.map((c) => {
+        const share = (Number(c.layers) || 0) / totalColorL;
+        let rowTot = 0;
+        const cells = szList.map((s) => {
+          const val = Math.round(s.qty * share);
+          rowTot += val;
+          return `<td>${val}</td>`;
+        }).join('');
+        return `<tr><td style="font-weight:800;text-align:left;">${escapeHtml(c.name || 'Shade')} (${c.layers}L)</td>${cells}<td style="font-weight:800;">${rowTot}</td></tr>`;
+      }).join('');
+
+      const bundleHtml = szList.map((s) => {
+        const fullB = Math.floor(s.qty / bSize);
+        const rem = s.qty % bSize;
+        return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--border);font-size:12px;">
+          <strong>Size ${escapeHtml(s.sz)} (${s.qty} Pcs)</strong>
+          <span>${fullB} Bundles of ${bSize}${rem > 0 ? ' + 1 Bundle of ' + rem : ''}</span>
+        </div>`;
+      }).join('');
+
+      document.getElementById('slipModalTitle').textContent = 'Cutting Slip • Lot #' + l.lotNo;
+      document.getElementById('slipModalBody').innerHTML = `
+        <div class="card" style="background:#f8fafc;">
+          <div style="font-weight:900;font-size:15px;color:var(--navy);">Lot #${escapeHtml(l.lotNo)} • ${escapeHtml(l.designNo)} ${escapeHtml(l.designName)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+            Date: ${escapeHtml(l.date)} | Party: <strong>${escapeHtml(l.party || 'Self')}</strong><br/>
+            Karigar: <strong>${escapeHtml(l.karigar || '-')}</strong> | Status: <strong>${escapeHtml(l.status)}</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🎨 Color × Size Cutting Matrix</div>
+          <div class="table-wrap">
+            <table class="size-table">
+              <thead>
+                <tr>
+                  <th style="text-align:left;">Color (Palla)</th>
+                  ${szList.map((s) => `<th>${escapeHtml(s.sz)}</th>`).join('')}
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>${matrixRows}</tbody>
+              <tfoot>
+                <tr>
+                  <td style="text-align:left;">GRAND TOTAL</td>
+                  ${szList.map((s) => `<td>${s.qty}</td>`).join('')}
+                  <td>${pcs}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📦 Bundle Tag Sheet (${bSize} Pcs / Bundle)</div>
+          ${bundleHtml || '<div style="font-size:12px;color:var(--muted);">No sizes entered</div>'}
+        </div>
+
+        <div class="card">
+          <div class="card-title">🧵 Fabric Reconciliation &amp; Bill</div>
+          <div class="form-grid-2" style="font-size:12px;">
+            <div>Fabric: <strong>${escapeHtml(l.fabricName || '-')} (${escapeHtml(l.panna || '-')})</strong></div>
+            <div>Actual Avg: <strong>${avg} m/pc</strong></div>
+            <div>Issued: <strong>${fabIssued} m</strong></div>
+            <div>Used: <strong>${fabUsed} m</strong></div>
+            <div>Balance: <strong style="color:${balance >= 0 ? 'var(--success)' : 'var(--danger)'};">${balance.toFixed(1)} m</strong></div>
+            <div>Lining (Aster): <strong>${l.liningUsed || 0} m</strong></div>
+            ${bill > 0 ? `<div style="grid-column:span 2;">Cutting Bill (${pcs} × ₹${l.ratePerPc}): <strong style="color:var(--navy);font-size:14px;">₹${bill}</strong></div>` : ''}
+          </div>
+          ${l.note ? `<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--border);font-size:12px;"><strong>Note:</strong> ${escapeHtml(l.note)}</div>` : ''}
+        </div>
+      `;
+
+      document.getElementById('slipModalFooter').innerHTML = `
+        <button class="btn-secondary" onclick="copyLotWhatsApp('${l.id}')">📤 WhatsApp</button>
+        <button class="btn-navy" onclick="window.print()">📄 Print / PDF</button>
+        <button class="btn-amber" onclick="closeModal('slipModal')">Done</button>
+      `;
+      openModal('slipModal');
+    }
+
+    function copyLotWhatsApp(id) {
+      const l = state.lots.find((x) => x.id === id);
+      if (!l) return;
+      const szStr = getLotSizeList(l).map((s) => s.sz + ':' + s.qty).join(' | ');
+      const colStr = (l.colors || []).map((c) => c.name + '(' + c.layers + 'L)').join(', ');
+      const text = [
+        '✂️ *CUTTING PROGRAM — LOT #' + l.lotNo + '*',
+        'Design: ' + l.designNo + ' • ' + l.designName,
+        'Party: ' + (l.party || 'Self') + (l.karigar ? (' | Karigar: ' + l.karigar) : ''),
+        'Date: ' + l.date + ' | Status: ' + l.status,
+        '',
+        '📏 *Size Breakdown:*',
+        szStr || 'Total: ' + l.pcs,
+        '*Total Pieces: ' + l.pcs + ' Pcs* (' + (l.layers || 0) + ' Layers)',
+        colStr ? ('🎨 Colors: ' + colStr) : '',
+        '🧵 Fabric Used: ' + (l.fabricUsed || 0) + 'm' + (l.liningUsed ? (' | Aster: ' + l.liningUsed + 'm') : ''),
+        l.note ? ('📝 Note: ' + l.note) : ''
+      ].filter(Boolean).join('\n');
+      copyText(text);
+    }
+
+    /* Backup & Restore */
+    function exportBackupJson() {
+      const payload = { version: '4.0', exportedAt: new Date().toISOString(), categories: state.categories, designs: state.designs, photosMap: state.photosMap, lots: state.lots, plugins: state.plugins };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cutting_master_v4_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      showToast('Backup downloaded ✓');
+    }
+    async function handleRestoreJson(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.categories)) state.categories = data.categories;
+          if (Array.isArray(data.designs)) state.designs = data.designs;
+          if (data.photosMap) state.photosMap = data.photosMap;
+          if (Array.isArray(data.lots)) state.lots = data.lots;
+          if (Array.isArray(data.plugins)) state.plugins = data.plugins;
+          await saveAllAndSync();
+          renderApp();
+          showToast('Backup restored ✓');
+        } catch (_) { showToast('Invalid backup file'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+    async function resetAllData() {
+      const ok = await showDialog({ title: 'Reset All Data', message: 'Clear all local designs, photos & lots and reload sample data?', okText: 'Reset', isDanger: true });
+      if (!ok) return;
+      state.photosMap = {}; state.thumbsMap = {};
+      state.categories = [...DEFAULT_CATEGORIES];
+      state.plugins = [];
+      seedSampleData();
+      await saveAllAndSync();
+      renderApp();
+      showToast('Workspace reset');
+    }
+
+    /* ======================================================================
+       UPDATE CENTER (PASTE-TO-UPDATE)
+       ====================================================================== */
+    function openUpdateModal() {
+      const listHtml = state.plugins.length ? state.plugins.map((p, idx) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;">
+          <div>
+            <div style="font-weight:800;font-size:12.5px;color:var(--navy);">${escapeHtml(p.name)}</div>
+            <div style="font-size:11px;color:${p.enabled ? 'var(--success)' : 'var(--muted)'};">${p.enabled ? 'Active ✓' : 'Paused'}</div>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button class="btn-secondary" style="padding:4px 8px;font-size:11px;" onclick="togglePlugin(${idx})">${p.enabled ? 'Pause' : 'Enable'}</button>
+            <button class="btn-danger-soft" style="padding:4px 8px;font-size:11px;" onclick="deletePlugin(${idx})">🗑️</button>
+          </div>
+        </div>
+      `).join('') : `<div style="font-size:12px;color:var(--muted);margin-bottom:10px;">No custom updates installed yet.</div>`;
+
+      document.getElementById('updateModalBody').innerHTML = `
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Paste future feature update code here and click <strong>Apply Update</strong>. Protected by Syntax Check &amp; Safe Mode.
+        </div>
+        <div class="field-group"><label>Update Name</label><input id="updName" class="field-input" placeholder="e.g. v4.1 Custom Theme" /></div>
+        <div class="field-group"><label>Update Code (JavaScript)</label><textarea id="updCode" class="field-textarea" style="font-family:monospace;font-size:11.5px;min-height:90px;" placeholder="Paste update code here..."></textarea></div>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <button class="btn-amber" style="flex:1;" onclick="applyPastedUpdate()">⚡ Apply Update</button>
+          <button class="btn-secondary" onclick="loadDemoUpdate()">Load Demo</button>
+        </div>
+        <strong style="font-size:12.5px;color:var(--navy);display:block;margin-bottom:6px;">Installed Updates (${state.plugins.length})</strong>
+        ${listHtml}
+      `;
+      openModal('updateModal');
+    }
+    function loadDemoUpdate() {
+      document.getElementById('updName').value = 'v4.1 Demo Badge';
+      document.getElementById('updCode').value = "showToast('Demo Update v4.1 Active! ⚡');";
+    }
+    async function applyPastedUpdate() {
+      const name = (document.getElementById('updName').value || '').trim() || ('Update #' + (state.plugins.length + 1));
+      const code = (document.getElementById('updCode').value || '').trim();
+      if (!code) { showToast('Paste update code first'); return; }
+      try { new Function(code); } catch (err) { showToast('Syntax Error: ' + err.message); return; }
+      state.plugins.push({ id: 'plg_' + Date.now(), name, code, enabled: true });
+      await saveAllAndSync();
+      runSinglePlugin(code);
+      openUpdateModal();
+      showToast('Update installed ✓');
+    }
+    function runSinglePlugin(code) { try { new Function(code)(); } catch (_) { showToast('Plugin error caught safely'); } }
+    function runEnabledPlugins() { state.plugins.filter((p) => p.enabled).forEach((p) => runSinglePlugin(p.code)); }
+    async function togglePlugin(idx) { state.plugins[idx].enabled = !state.plugins[idx].enabled; await saveAllAndSync(); openUpdateModal(); }
+    async function deletePlugin(idx) { state.plugins.splice(idx, 1); await saveAllAndSync(); openUpdateModal(); showToast('Update removed'); }
+    async function disableAllPluginsSafeMode() { state.plugins.forEach((p) => { p.enabled = false; }); await saveAllAndSync(); openUpdateModal(); showToast('Safe Mode: All updates paused'); }
+
+    /* Unified Save Helpers */
+    async function saveDesignAndSync(design, photoIds = []) {
+      await persistLocalState();
+      if (state.account.loggedIn && window.CloudSync && window.CloudSync.saveDesignCloud) {
+        window.CloudSync.saveDesignCloud(design, photoIds);
+      }
+    }
+    async function saveAllAndSync() {
+      await persistLocalState();
+      if (state.account.loggedIn && window.CloudSync && window.CloudSync.saveAccountMetaCloud) {
+        window.CloudSync.saveAccountMetaCloud();
+      }
+    }
+
+    /* ======================================================================
+       0ms INSTANT FIRST PAINT + BACKGROUND HYDRATION
+       ====================================================================== */
+    seedSampleData();
+    renderApp();
+
+    async function hydrateFromLocalDB() {
+      await LocalDB.init();
+      const savedAcc = await LocalDB.get('account');
+      const savedCats = await LocalDB.get('categories');
+      const savedDes = await LocalDB.get('designs');
+      const savedPhotos = await LocalDB.get('photosMap');
+      const savedThumbs = await LocalDB.get('thumbsMap');
+      const savedLots = await LocalDB.get('lots');
+      const savedPlg = await LocalDB.get('plugins');
+
+      let changed = false;
+      if (savedAcc) { state.account = savedAcc; changed = true; }
+      if (Array.isArray(savedCats) && savedCats.length) { state.categories = savedCats; changed = true; }
+      if (savedPhotos) { state.photosMap = savedPhotos; changed = true; }
+      if (savedThumbs) { state.thumbsMap = savedThumbs; changed = true; }
+      if (Array.isArray(savedDes) && savedDes.length) { state.designs = savedDes; changed = true; }
+      if (Array.isArray(savedLots) && savedLots.length) { state.lots = savedLots; changed = true; }
+      if (Array.isArray(savedPlg)) { state.plugins = savedPlg; changed = true; }
+
+      runEnabledPlugins();
+      if (changed) renderApp();
+    }
+    requestAnimationFrame(() => setTimeout(hydrateFromLocalDB, 0));
+  </script>
+
+  <!-- ======================================================================
+       FIREBASE CLOUD SYNC MODULE (Non-blocking background sync)
+       ====================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    let fbDb = null;
+    let fbUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'cutting-master-pro';
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        const app = initializeApp(cfg);
+        const auth = getAuth(app);
+        fbDb = getFirestore(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          fbUser = (await signInWithCustomToken(auth, __initial_auth_token)).user;
+        } else {
+          fbUser = (await signInAnonymously(auth)).user;
+        }
+        if (state.account.loggedIn && state.account.phone) {
+          await CloudSync.loginAndPull(state.account.phone, state.account.pin, state.account.shopName, true);
+        }
+      } catch (_) {
+        state.account.syncStatus = 'offline';
+        updateHeaderUI();
+      }
+    }
+
+    const CloudSync = {
+      async loginAndPull(phone, pin, shopName, silent = false) {
+        if (!fbDb || !fbUser) {
+          state.account.syncStatus = 'offline'; updateHeaderUI();
+          if (!silent) showToast('Saved on device (Cloud unavailable)');
+          return;
+        }
+        try {
+          state.account.syncStatus = 'syncing'; updateHeaderUI();
+          const accRef = doc(fbDb, 'artifacts', appId, 'public', 'data', 'cmp_accounts', phone);
+          const accSnap = await getDoc(accRef);
+          if (accSnap.exists()) {
+            const data = accSnap.data();
+            if (data.pin && data.pin !== pin) {
+              state.account.loggedIn = false; state.account.syncStatus = 'offline'; updateHeaderUI();
+              showToast('Wrong PIN for this mobile number!'); return;
+            }
+            if (data.shopName && !shopName) state.account.shopName = data.shopName;
+            if (Array.isArray(data.categories) && data.categories.length) state.categories = data.categories;
+            if (Array.isArray(data.lots)) state.lots = data.lots;
+            if (Array.isArray(data.plugins)) state.plugins = data.plugins;
+
+            const desSnap = await getDocs(collection(fbDb, 'artifacts', appId, 'public', 'data', 'cmp_designs_' + phone));
+            const cloudDesigns = [];
+            desSnap.forEach((d) => cloudDesigns.push(d.data()));
+
+            const phSnap = await getDocs(collection(fbDb, 'artifacts', appId, 'public', 'data', 'cmp_photos_' + phone));
+            phSnap.forEach((p) => { const pd = p.data(); if (pd && pd.dataUrl) state.photosMap[p.id] = pd.dataUrl; });
+
+            if (cloudDesigns.length > 0) {
+              cloudDesigns.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+              state.designs = cloudDesigns;
+            }
+            await persistLocalState();
+            state.account.syncStatus = 'online';
+            renderApp();
+            if (!silent) showToast('Cloud data restored for ' + phone + ' ✓');
+          } else {
+            await this.syncAllToCloud(silent);
+          }
+        } catch (_) {
+          state.account.syncStatus = 'offline'; updateHeaderUI();
+          if (!silent) showToast('Offline mode active');
+        }
+      },
+      async saveAccountMetaCloud() {
+        if (!fbDb || !fbUser || !state.account.loggedIn || !state.account.phone) return;
+        try {
+          state.account.syncStatus = 'syncing'; updateHeaderUI();
+          const phone = state.account.phone;
+          await setDoc(doc(fbDb, 'artifacts', appId, 'public', 'data', 'cmp_accounts', phone), {
+            phone, pin: state.account.pin || '', shopName: state.account.shopName || '',
+            categories: state.categories, lots: state.lots, plugins: state.plugins, updatedAt: Date.now()
+          });
+          state.account.syncStatus = 'online'; updateHeaderUI();
+        } catch (_) { state.account.syncStatus = 'offline'; updateHeaderUI(); }
+      },
+      async saveDesignCloud(design, photoIds = []) {
+        if (!fbDb || !fbUser || !state.account.loggedIn || !state.account.phone) return;
+        try {
+          state.account.syncStatus = 'syncing'; updateHeaderUI();
+          const phone = state.account.phone;
+          await setDoc(doc(fbDb, 'artifacts', appId, 'public', 'data', 'cmp_designs_' + phone, design.id), design);
+          for (const pid of photoIds) {
+            if (state.photosMap[pid]) {
+              await setDoc(doc(fbDb, 'artifacts', appId, 'public', 'data', 'cmp_photos_' + phone, pid), { dataUrl: state.photosMap[pid], updatedAt: Date.now() });
+            }
+          }
+          state.account.syncStatus = 'online'; updateHeaderUI();
+        } catch (_) { state.account.syncStatus = 'offline'; updateHeaderUI(); }
+      },
+      async deleteDesignCloud(designId, photoIds = []) {
+        if (!fbDb || !fbUser || !state.account.loggedIn || !state.account.phone) return;
+        try {
+          const phone = state.account.phone;
+          await deleteDoc(doc(fbDb, 'artifacts', appId, 'public', 'data', 'cmp_designs_' + phone, designId));
+          for (const pid of photoIds) await deleteDoc(doc(fbDb, 'artifacts', appId, 'public', 'data', 'cmp_photos_' + phone, pid));
+        } catch (_) {}
+      },
+      async deletePhotoCloud(photoId) {
+        if (!fbDb || !fbUser || !state.account.loggedIn || !state.account.phone) return;
+        try { await deleteDoc(doc(fbDb, 'artifacts', appId, 'public', 'data', 'cmp_photos_' + state.account.phone, photoId)); } catch (_) {}
+      },
+      async syncAllToCloud(silent = false) {
+        if (!fbDb || !fbUser || !state.account.loggedIn || !state.account.phone) return;
+        try {
+          state.account.syncStatus = 'syncing'; updateHeaderUI();
+          await this.saveAccountMetaCloud();
+          for (const d of state.designs) {
+            const pids = (d.photos || []).map((p) => p.id).filter((id) => state.photosMap[id]);
+            await this.saveDesignCloud(d, pids);
+          }
+          state.account.syncStatus = 'online'; updateHeaderUI();
+          if (!silent) showToast('All data synced to Cloud ☁️✓');
+        } catch (_) { state.account.syncStatus = 'offline'; updateHeaderUI(); }
+      }
+    };
+
+    window.CloudSync = CloudSync;
+    initFirebase();
+  </script>
+</body>
+</html>
